@@ -1,7 +1,7 @@
 export const site = {
   name: 'Tarun Prakash',
   url: 'https://tarunprakash2468.github.io',
-  location: 'Los Angeles, CA',
+  location: 'Brooklyn, NY',
   jobTitle: 'Mission Operations Engineer',
   employer: { name: 'Nominal', url: 'https://www.nominal.io/' },
   email: 'tarunprakash2468@gmail.com',

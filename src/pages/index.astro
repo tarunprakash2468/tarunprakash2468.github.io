@@ -28,10 +28,8 @@ const jsonLd = {
   <div class="shell">
     <section class="hero" aria-label="Introduction">
       <div>
-        <h1>
-          Tarun Prakash is a mission operations engineer at Nominal, deploying software that accelerates hardware
-          testing for mission-critical systems.
-        </h1>
+        <h1>{site.name}</h1>
+        <p class="hero-role">{site.jobTitle} at {site.employer.name}</p>
         <p class="hero-links">
           <a href={`mailto:${site.email}`}>Email</a>
           <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
@@ -55,8 +53,9 @@ const jsonLd = {
       <h2 id="about">About</h2>
       <div class="section-body">
         <p>
-          Before joining <ExternalLink href={site.employer.url}>Nominal</ExternalLink>, I spent a year in the U.S.
-          government as a <ExternalLink href="https://noblereach.org/">NobleReach Scholar</ExternalLink>, working on the
+          I’m a Mission Operations Engineer at <ExternalLink href={site.employer.url}>Nominal</ExternalLink>, where I
+          deploy software that accelerates hardware testing for mission-critical systems. Before joining Nominal, I
+          spent a year in the U.S. government as a <ExternalLink href="https://noblereach.org/">NobleReach Scholar</ExternalLink>, working on the
           National Security Space Launch program at Space Systems Command and supporting dual-use startup investments at
           SpaceWERX.
         </p>
