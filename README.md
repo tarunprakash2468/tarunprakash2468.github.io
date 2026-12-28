@@ -1,27 +1,34 @@
-# Tarun Prakash - Personal Website
+# tarunprakash2468.github.io
 
-My personal website built with Jekyll, based on the [AcademicPages](https://github.com/academicpages/academicpages.github.io) template.
+Source for [tarunprakash2468.github.io](https://tarunprakash2468.github.io/), built with [Astro](https://astro.build/) and deployed to GitHub Pages.
 
-**Live site:** [tarunprakash2468.github.io](https://tarunprakash2468.github.io)
+## Run it
 
-## Running Locally
-
-1. Install dependencies:
-   ```bash
-   bundle install
-   ```
-
-2. Start the local server:
-   ```bash
-   bundle exec jekyll serve -l -H localhost
-   ```
-
-3. Visit `localhost:4000`
-
-## Using Docker
+Needs Node 22.23.4 or newer.
 
 ```bash
-docker compose up
+npm install
+npm run dev       # http://localhost:4321, shows drafts
+npm run build     # type check, then build to dist/
+npm run preview   # serve dist/ locally
 ```
 
-Then visit `localhost:4000`.
+## Where things live
+
+| To change | Edit |
+| --- | --- |
+| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap. |
+| Press, video, recognition | `src/content/media/media.yaml`. `featured: true` shows an item on the home page. |
+| Roles and education | `src/data/experience.yaml`. Feeds the home page, `/resume/`, and the terminal. |
+| Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`. |
+| Resume PDF | Replace `public/files/resume.pdf`. |
+| Colors, type, layout | `src/styles/global.css` |
+| Portrait | `src/assets/profile.png`. The untouched original is in `archive/` and is never published. |
+
+## Terminal
+
+The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on first open only. To add one of the queued games, write `src/scripts/games/<name>.ts` with a default export that matches `GameModule` in `types.ts`, then add its `load` function to the `games` registry in `src/scripts/terminal.ts`.
+
+## Deploys
+
+`.github/workflows/deploy.yml` builds pull requests and deploys pushes to `main`. In the repository settings, Pages must use **GitHub Actions** as its source.

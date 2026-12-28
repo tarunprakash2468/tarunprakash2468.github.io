@@ -1,0 +1,31 @@
+---
+import EssayList from '../../components/EssayList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEssays, type Essay } from '../../lib/content';
+
+const years = new Map<number, Essay[]>();
+for (const essay of await getEssays()) {
+  const year = essay.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), essay]);
+}
+---
+
+<BaseLayout
+  title="Writing"
+  description="Essays by Tarun Prakash on national security space, government, and startups."
+>
+  <div class="shell">
+    <header class="page-head">
+      <h1>Writing</h1>
+      <p>Essays on national security space, government, and startups.</p>
+    </header>
+    {
+      [...years].map(([year, essays]) => (
+        <section class="section" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <EssayList essays={essays} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

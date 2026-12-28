@@ -1,0 +1,91 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import { site } from '../data/site';
+import { essayPath, readingTime, type Essay } from '../lib/content';
+import { formatDate, isoDate } from '../lib/dates';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  essay: Essay;
+  older?: Essay;
+  newer?: Essay;
+}
+
+const { essay, older, newer } = Astro.props;
+const { title, subtitle, date, updatedDate } = essay.data;
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const shareX = `https://x.com/intent/post?${new URLSearchParams({ text: title, url })}`;
+const shareLinkedIn = `https://www.linkedin.com/sharing/share-offsite/?${new URLSearchParams({ url })}`;
+
+const author = { '@type': 'Person', name: site.name, url: `${site.url}/` };
+const jsonLd = {
+  '@type': 'Article',
+  headline: title,
+  description: subtitle,
+  datePublished: isoDate(date),
+  dateModified: isoDate(updatedDate ?? date),
+  author,
+  publisher: author,
+  image: new URL('/og-card.jpg', Astro.site).href,
+  mainEntityOfPage: url,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={subtitle}
+  type="article"
+  published={date}
+  modified={updatedDate}
+  jsonLd={jsonLd}
+>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <article class="shell essay">
+    <header class="essay-head">
+      <h1>{title}</h1>
+      {subtitle && <p class="essay-subtitle">{subtitle}</p>}
+      <p class="essay-meta mono">
+        <time datetime={isoDate(date)}>{formatDate(date)}</time>
+        {
+          updatedDate && (
+            <span>
+              Updated <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+            </span>
+          )
+        }
+        <span>{readingTime(essay.body)} min read</span>
+      </p>
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <footer class="essay-foot">
+      <div class="share">
+        <ExternalLink href={shareLinkedIn}>Share on LinkedIn</ExternalLink>
+        <ExternalLink href={shareX}>Share on X</ExternalLink>
+        <button class="text-button js-only" type="button" data-copy-link={url} aria-live="polite">Copy link</button>
+      </div>
+      {
+        (older || newer) && (
+          <nav class="pager" aria-label="More essays">
+            {older && (
+              <a class="quiet-link" href={essayPath(older)}>
+                <span class="mono">Previous</span>
+                {older.data.title}
+              </a>
+            )}
+            {newer && (
+              <a class="quiet-link next" href={essayPath(newer)}>
+                <span class="mono">Next</span>
+                {newer.data.title}
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </footer>
+  </article>
+</BaseLayout>

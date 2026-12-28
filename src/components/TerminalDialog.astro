@@ -1,0 +1,222 @@
+---
+/** Shell only. src/scripts/terminal.ts fills it in the first time it opens. */
+---
+
+<dialog id="terminal" class="terminal" closedby="any" aria-labelledby="terminal-title">
+  <header class="head">
+    <h2 id="terminal-title">Terminal</h2>
+    <button type="button" class="close" data-terminal-close aria-label="Close terminal">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.25"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div
+    class="output"
+    role="log"
+    aria-live="polite"
+    aria-label="Terminal output"
+    tabindex="0"
+    data-terminal-output
+  >
+    <p>Loading the terminal.</p>
+  </div>
+
+  <form class="prompt" data-terminal-form>
+    <span class="glyph" aria-hidden="true">&gt;</span>
+    <label class="visually-hidden" for="terminal-input">Command</label>
+    <input
+      id="terminal-input"
+      name="command"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="go"
+      autofocus
+      data-terminal-input
+    />
+    {/* A disabled default button keeps Enter from submitting the page before the script is ready. */}
+    <button type="submit" hidden disabled data-terminal-submit>Run</button>
+  </form>
+</dialog>
+
+<style>
+  .terminal {
+    /* terminal.ts sets --vv-height and --vv-top while an on-screen keyboard is up. */
+    top: var(--vv-top, 0px);
+    bottom: auto;
+    width: min(40rem, 100vw - 1rem);
+    max-width: none;
+    height: min(34rem, var(--vv-height, 100dvh) - 1rem);
+    max-height: none;
+    margin: 0.5rem auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 0.875rem/1.6 var(--mono);
+  }
+
+  .terminal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .terminal:modal,
+  .terminal::backdrop {
+    overscroll-behavior: contain;
+  }
+
+  .terminal::backdrop {
+    overflow: hidden;
+    background: rgb(17 19 21 / 0.45);
+  }
+
+  @media (min-width: 720px) and (min-height: 600px) {
+    .terminal {
+      margin-top: 12dvh;
+      height: min(34rem, 76dvh);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .terminal[open] {
+      transition: opacity 120ms ease-out;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+
+  .head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .head h2 {
+    font-size: 1.1875rem;
+  }
+
+  .close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+  }
+
+  .close:hover {
+    color: var(--ink);
+  }
+
+  .output {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+
+  .close:focus-visible,
+  .output:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .prompt {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: 1rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .prompt[hidden] {
+    display: none;
+  }
+
+  .prompt:focus-within {
+    border-top-color: var(--accent);
+    box-shadow: inset 0 1px 0 var(--accent);
+  }
+
+  .glyph {
+    color: var(--accent-warm);
+  }
+
+  .prompt input {
+    flex: 1;
+    min-width: 0;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    /* The prompt row shows focus. */
+    outline: 2px solid transparent;
+    background: none;
+    color: var(--ink);
+    caret-color: var(--accent);
+    font: 400 1rem/1.5 var(--mono);
+  }
+
+  /* Everything below is created by terminal.ts, so it needs :global(). */
+  .output :global(.term-entry) {
+    margin-top: 1.25rem;
+  }
+
+  .output :global(.term-entry > * + *) {
+    margin-top: 0.6rem;
+  }
+
+  .output :global(.term-echo) {
+    color: var(--muted);
+  }
+
+  .output :global(.term-heading) {
+    color: var(--ink);
+  }
+
+  .output :global(ul) {
+    list-style: none;
+  }
+
+  .output :global(li + li) {
+    margin-top: 0.6rem;
+  }
+
+  .output :global(.term-detail) {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+
+  .output :global(.term-commands) {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .output :global(.term-commands dt) {
+    color: var(--ink);
+  }
+
+  .output :global(.term-game) {
+    outline-offset: 0;
+  }
+</style>

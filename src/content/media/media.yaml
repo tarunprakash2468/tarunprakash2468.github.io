@@ -1,0 +1,58 @@
+- id: 2025-08-afwerx-fed-supernova
+  title: AFWERX connects with industry during office hours at Fed Supernova 2025
+  venue: DVIDS
+  category: Feature
+  date: 2025-08-19
+  excerpt: Featured at Fed Supernova 2025 during AFWERX industry office hours.
+  link: https://www.dvidshub.net/image/9266366/afwerx-connects-with-industry-during-office-hours-fed-supernova-2025
+  featured: true
+
+- id: 2024-11-youtube-noblereach
+  title: "Innovating for America: Tarun Prakash on NobleReach Scholars"
+  venue: YouTube
+  category: Video
+  date: 2024-11-01
+  excerpt: Video interview discussing my experience as a NobleReach Scholar working at the intersection of technology and government.
+  link: https://www.youtube.com/watch?v=oU5tYmvUCkE
+  featured: true
+
+- id: 2023-12-berkeley-collider-cup
+  title: Announcing the winners for Collider Cup XIII!
+  venue: UC Berkeley SCET
+  category: Recognition
+  date: 2023-12-01
+  excerpt: Recognized as a winner at UC Berkeley's Collider Cup XIII competition.
+  link: https://scet.berkeley.edu/announcing-the-winners-for-collider-cup-xiii/
+  featured: true
+
+- id: 2022-10-purdue-space-program-rocket
+  title: Purdue Space Program launches liquid methane rocket twice in one weekend
+  venue: Purdue Engineering
+  category: Feature
+  date: 2022-10-01
+  excerpt: Featured for work with Purdue Space Program on liquid methane rocket launches.
+  link: https://engineering.purdue.edu/ME/News/2022/purdue-space-program-launches-liquid-methane-rocket-twice-in-one-weekend
+
+- id: 2022-06-pleasanton-weekly-nize
+  title: "Tri-Valley innovation: Counting who's here, with ease and accuracy"
+  venue: Pleasanton Weekly
+  category: Press
+  date: 2022-06-17
+  excerpt: Featured in Pleasanton Weekly for Nize Systems' innovative attendance tracking technology.
+  link: https://www.pleasantonweekly.com/news/2022/06/17/tri-valley-innovation-counting-whos-here-with-ease-and-accuracy/
+
+- id: 2020-07-podcast-nize-systems
+  title: Tracking COVID-19 with Nize Systems
+  venue: There's No Such Thing Podcast
+  category: Podcast
+  date: 2020-07-17
+  excerpt: Podcast interview discussing different methods of tracking COVID-19 and what the trends say about the nation's progress in handling the virus.
+  link: https://creators.spotify.com/pod/profile/theresnosuchthing/episodes/Tracking-COVID-19-with-Nize-Systems-egsh8n
+
+- id: 2020-04-kron4-covid-tracking
+  title: Techie teens design COVID-19 tracking website to help Bay Area communities
+  venue: KRON4 News
+  category: Press
+  date: 2020-04-01
+  excerpt: Featured on KRON4 News for developing a COVID-19 tracking website to help Bay Area communities during the pandemic.
+  link: https://www.kron4.com/health/coronavirus/techie-teens-design-covid-19-tracking-website-to-help-bay-area-communities/
