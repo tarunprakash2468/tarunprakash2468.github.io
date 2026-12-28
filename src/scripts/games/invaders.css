@@ -1,0 +1,144 @@
+/* Bundled into invaders.ts, so it costs nothing until the game is opened. */
+
+.inv-hud {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 2rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-hud button {
+  min-height: 2rem;
+  margin-left: auto;
+}
+
+.inv-stage {
+  display: grid;
+  grid-template: 'field field' auto 'pad fire' auto / 1fr 1fr;
+  gap: 0.6rem;
+}
+
+/* Short touch screens, such as a phone on its side, put the controls beside the field. */
+.inv-stage[data-layout='wide'] {
+  grid-template: 'pad field fire' auto / 6.5rem 1fr 5rem;
+}
+
+.inv-field {
+  grid-area: field;
+  min-width: 0;
+}
+
+.inv-frame {
+  position: relative;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.inv-frame canvas {
+  display: block;
+  border: 1px solid var(--border);
+}
+
+/* The frame shows focus, so a heavy ring does not surround the whole game. */
+.term-game:focus-visible {
+  outline-color: transparent;
+}
+
+.term-game:focus-visible .inv-frame canvas {
+  border-color: var(--accent);
+}
+
+.inv-panel {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.inv-panel[hidden] {
+  display: none;
+}
+
+.inv-title {
+  color: var(--ink);
+  font: 400 1.5rem/1.2 var(--serif);
+}
+
+.inv-panel button,
+.inv-pad button,
+.inv-fire {
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.inv-panel button {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+}
+
+.inv-panel button:hover {
+  border-color: var(--accent);
+}
+
+[data-layout='wide'] .inv-panel {
+  gap: 0.25rem;
+  padding: 0.25rem;
+  font-size: 0.75rem;
+}
+
+[data-layout='wide'] .inv-title {
+  font-size: 1.125rem;
+}
+
+[data-layout='wide'] .inv-panel button {
+  min-height: 2.5rem;
+}
+
+.inv-pad {
+  display: none;
+  grid-area: pad;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.inv-fire {
+  display: none;
+  grid-area: fire;
+}
+
+.inv-pad,
+.inv-fire {
+  min-height: 3.5rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (any-pointer: coarse) {
+  .inv-pad {
+    display: grid;
+  }
+
+  .inv-fire {
+    display: block;
+  }
+}
+
+.inv-pad [data-held],
+.inv-fire[data-held] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
