@@ -13,8 +13,8 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: 'Writing', href: '/writing/' },
   { label: 'Media', href: '/media/' },
+  { label: 'Writing', href: '/writing/' },
   { label: 'Resume', href: '/resume/' },
 ] as const;
 
