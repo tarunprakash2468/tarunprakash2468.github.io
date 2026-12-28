@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getExperience } from '../lib/content';
 
 const sections = [
-  { id: 'experience', heading: 'Experience', entries: await getExperience('professional') },
+  { id: 'recent', heading: 'Recent', entries: await getExperience('professional') },
   { id: 'venture', heading: 'Venture', entries: await getExperience('venture') },
   { id: 'earlier', heading: 'Earlier', entries: await getExperience('earlier') },
   { id: 'education', heading: 'Education', entries: await getExperience('education') },
@@ -15,18 +15,18 @@ const sections = [
 ---
 
 <BaseLayout
-  title="Resume"
+  title="Experience"
   description="Experience and education of Tarun Prakash: Nominal, SpaceWERX, U.S. Space Force, Nize Systems, SpaceX, Tesla, and Purdue University."
 >
   <div class="shell">
     <header class="page-head">
-      <h1><span class="screen-only">Resume</span><span class="print-only">{site.name}</span></h1>
+      <h1><span class="screen-only">Experience</span><span class="print-only">{site.name}</span></h1>
       <p class="contact">
         <span>{site.location}</span>
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
         <a class="download no-print" href={site.resumePdf} download="Tarun-Prakash-Resume.pdf">
-          <Icons name="download" /> Download PDF
+          <Icons name="download" /> Download resume (PDF)
         </a>
       </p>
     </header>

@@ -8,8 +8,10 @@ export default defineConfig({
   // Keep spaces between inline elements. Astro 7's default strips them at line breaks.
   compressHTML: true,
   integrations: [sitemap()],
-  // URLs from the previous Jekyll site.
   redirects: {
+    // The Experience page's first address.
+    '/resume/': '/experience/',
+    // URLs from the previous Jekyll site.
     '/about/': '/',
     '/about.html': '/',
     '/sitemap/': '/',

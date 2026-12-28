@@ -9,20 +9,21 @@ export const site = {
   resumePdf: '/files/resume.pdf',
   ga4Id: 'G-TLERQZ6MN6',
   description:
-    'Tarun Prakash is a Mission Operations Engineer at Nominal. Previously national security space launch at Space Systems Command and dual-use startup investments at SpaceWERX.',
+    'Tarun Prakash is a Mission Operations Engineer at Nominal, a hardware intelligence platform. Previously a NobleReach Scholar with the U.S. Space Force and SpaceWERX.',
 } as const;
 
 export const nav = [
+  { label: 'Experience', href: '/experience/' },
   { label: 'Media', href: '/media/' },
   { label: 'Writing', href: '/writing/' },
-  { label: 'Resume', href: '/resume/' },
 ] as const;
 
-/** Plain-text bio, used by the terminal's `about` command. */
+/** Plain-text bio, used by the terminal's `about` command. Keep in step with About in src/pages/index.astro. */
 export const bio = [
-  "I'm a Mission Operations Engineer at Nominal, where I deploy software that accelerates hardware testing for mission-critical systems. Before joining Nominal, I spent a year in the U.S. government as a NobleReach Scholar, working on the National Security Space Launch program at Space Systems Command and supporting dual-use startup investments at SpaceWERX.",
-  'I studied mechanical engineering at Purdue University and began my career working on hardware programs at SpaceX and Tesla. In parallel, I cofounded Nize Systems, an edtech company.',
+  "I'm a Mission Operations Engineer at Nominal, a hardware intelligence platform that connects hardware data, engineering context, and AI so teams can find problems and build better machines faster. I work on site with aerospace and defense customers to get Nominal running for their tests and live operations, and I train their engineers and operators to use it.",
+  'Before Nominal, I spent a year in the U.S. government as a NobleReach Scholar. I reviewed Falcon 9 hardware for national security launches at Space Systems Command and worked on startup investments at SpaceWERX.',
+  'I studied mechanical engineering at Purdue University and interned at SpaceX and Tesla. I also cofounded Nize Systems, an edtech company, in high school and helped run it through college.',
 ] as const;
 
 export const focus =
-  "I'm interested in aerospace, particularly space systems, defense tech, and national security, with a focus on how startups and government partners deliver mission-critical capabilities.";
+  "I'm most interested in space, defense, and national security, and in how startups and government can work together to get new technology into the field.";

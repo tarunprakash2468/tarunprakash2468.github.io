@@ -405,12 +405,17 @@ html:not([data-js]) .js-only {
   margin-top: 1.1em;
 }
 
-.more {
-  margin-top: 1.15rem;
+.section-link {
+  display: inline-block;
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+}
+
+.section-link span {
+  color: var(--accent);
 }
 
 /* Padding gives standalone links a comfortable tap target. */
-.more a,
 .hero-links a,
 .share > * {
   display: inline-block;
