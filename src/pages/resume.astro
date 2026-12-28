@@ -1,0 +1,71 @@
+---
+import ExperienceList from '../components/ExperienceList.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import Icons from '../components/Icons.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getExperience } from '../lib/content';
+
+const sections = [
+  { id: 'experience', heading: 'Experience', entries: await getExperience('professional') },
+  { id: 'venture', heading: 'Venture', entries: await getExperience('venture') },
+  { id: 'earlier', heading: 'Earlier', entries: await getExperience('earlier') },
+  { id: 'education', heading: 'Education', entries: await getExperience('education') },
+];
+---
+
+<BaseLayout
+  title="Resume"
+  description="Experience and education of Tarun Prakash: Nominal, SpaceWERX, U.S. Space Force, Nize Systems, SpaceX, Tesla, and Purdue University."
+>
+  <div class="shell">
+    <header class="page-head">
+      <h1><span class="screen-only">Resume</span><span class="print-only">{site.name}</span></h1>
+      <p class="contact">
+        <span>{site.location}</span>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
+        <a class="download no-print" href={site.resumePdf} download="Tarun-Prakash-Resume.pdf">
+          <Icons name="download" /> Download PDF
+        </a>
+      </p>
+    </header>
+    {
+      sections.map(({ id, heading, entries }) => (
+        <section class="section" aria-labelledby={id}>
+          <h2 id={id}>{heading}</h2>
+          <ExperienceList entries={entries} detailed />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    max-width: none;
+  }
+
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    .screen-only {
+      display: none;
+    }
+
+    .print-only {
+      display: inline;
+    }
+  }
+</style>

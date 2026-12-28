@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth, isoDate } from '../lib/dates';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  items: CollectionEntry<'media'>[];
+  excerpts?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { items, excerpts = false, headingLevel: Heading = 'h3' } = Astro.props;
+---
+
+<ul class="ledger" role="list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <Heading class="entry-title">
+          <ExternalLink href={data.link} class="quiet-link">
+            {data.title.split(/(COVID-19)/).map((part) => (part === 'COVID-19' ? <span class="nowrap">{part}</span> : part))}
+          </ExternalLink>
+        </Heading>
+        {excerpts && <p class="entry-text">{data.excerpt}</p>}
+        <p class="mono entry-text">
+          {data.category} · {data.venue} · <time datetime={isoDate(data.date)}>{formatMonth(data.date)}</time>
+        </p>
+      </li>
+    ))
+  }
+</ul>

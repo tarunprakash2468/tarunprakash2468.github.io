@@ -1,0 +1,109 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../assets/profile.png';
+import EssayList from '../components/EssayList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import MediaList from '../components/MediaList.astro';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEssays, getExperience, getMedia } from '../lib/content';
+
+const experience = [...(await getExperience('professional')), ...(await getExperience('venture'))];
+const essays = (await getEssays()).slice(0, 3);
+const media = (await getMedia()).filter(({ data }) => data.featured);
+
+const jsonLd = {
+  '@type': 'Person',
+  name: site.name,
+  url: `${site.url}/`,
+  jobTitle: site.jobTitle,
+  worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Purdue University' },
+  sameAs: [site.linkedin],
+};
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <div class="shell">
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="hero-role">{site.jobTitle} at {site.employer.name}</p>
+        <p class="hero-links">
+          <a href={`mailto:${site.email}`}>Email</a>
+          <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
+          <a href="/resume/">Resume</a>
+        </p>
+      </div>
+      <Picture
+        src={portrait}
+        alt="Portrait of Tarun Prakash"
+        formats={['avif', 'webp']}
+        fallbackFormat="jpg"
+        widths={[208, 416, 624]}
+        sizes="(max-width: 720px) 136px, 208px"
+        loading="eager"
+        fetchpriority="high"
+        pictureAttributes={{ class: 'portrait' }}
+      />
+    </section>
+
+    <section class="section" aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <div class="section-body">
+        <p>
+          I’m a Mission Operations Engineer at <ExternalLink href={site.employer.url}>Nominal</ExternalLink>, where I
+          deploy software that accelerates hardware testing for mission-critical systems. Before joining Nominal, I
+          spent a year in the U.S. government as a <ExternalLink href="https://noblereach.org/">NobleReach Scholar</ExternalLink>, working on the
+          National Security Space Launch program at Space Systems Command and supporting dual-use startup investments at
+          SpaceWERX.
+        </p>
+        <p>
+          I studied mechanical engineering at Purdue University and began my career working on hardware programs at
+          SpaceX and Tesla. In parallel, I cofounded Nize Systems, an edtech company.
+        </p>
+        <p>
+          I’m interested in aerospace, particularly space systems, defense tech, and national security, with a focus on
+          how startups and government partners deliver mission-critical capabilities. I’m especially motivated by work at
+          the intersection of innovation, policy, and public service, where engineering rigor and speed directly shape
+          real-world outcomes.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <div class="section-body">
+        <ExperienceList entries={experience} />
+        <p class="more"><a href="/resume/">Full resume</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="media">
+      <h2 id="media">Media</h2>
+      <div class="section-body">
+        <MediaList items={media} />
+        <p class="more"><a href="/media/">All media</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="writing">
+      <h2 id="writing">Writing</h2>
+      <div class="section-body">
+        <EssayList essays={essays} />
+        <p class="more"><a href="/writing/">All writing</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <div class="section-body">
+        <p>
+          Reach me at <a href={`mailto:${site.email}`}>{site.email}</a> or on
+          <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>.
+        </p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
