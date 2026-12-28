@@ -12,7 +12,7 @@
   venue: YouTube
   category: Video
   date: 2024-11-01
-  excerpt: Video interview discussing my experience as a NobleReach Scholar working at the intersection of technology and government.
+  excerpt: Video interview about my year as a NobleReach Scholar, working between technology and government.
   link: https://www.youtube.com/watch?v=oU5tYmvUCkE
   featured: true
 
@@ -30,7 +30,7 @@
   venue: Purdue Engineering
   category: Feature
   date: 2022-10-01
-  excerpt: Featured for work with Purdue Space Program on liquid methane rocket launches.
+  excerpt: Coverage of Purdue Space Program's liquid methane rocket launches, which I worked on as a student.
   link: https://engineering.purdue.edu/ME/News/2022/purdue-space-program-launches-liquid-methane-rocket-twice-in-one-weekend
 
 - id: 2022-06-pleasanton-weekly-nize
@@ -38,7 +38,7 @@
   venue: Pleasanton Weekly
   category: Press
   date: 2022-06-17
-  excerpt: Featured in Pleasanton Weekly for Nize Systems' innovative attendance tracking technology.
+  excerpt: A look at Nize Systems and its attendance tracking technology.
   link: https://www.pleasantonweekly.com/news/2022/06/17/tri-valley-innovation-counting-whos-here-with-ease-and-accuracy/
 
 - id: 2020-07-podcast-nize-systems
@@ -46,7 +46,7 @@
   venue: There's No Such Thing Podcast
   category: Podcast
   date: 2020-07-17
-  excerpt: Podcast interview discussing different methods of tracking COVID-19 and what the trends say about the nation's progress in handling the virus.
+  excerpt: Podcast interview about ways to track COVID-19 and what the trends said about the country's progress.
   link: https://creators.spotify.com/pod/profile/theresnosuchthing/episodes/Tracking-COVID-19-with-Nize-Systems-egsh8n
 
 - id: 2020-04-kron4-covid-tracking
@@ -54,5 +54,5 @@
   venue: KRON4 News
   category: Press
   date: 2020-04-01
-  excerpt: Featured on KRON4 News for developing a COVID-19 tracking website to help Bay Area communities during the pandemic.
+  excerpt: News segment on the COVID-19 tracking website we built for Bay Area communities.
   link: https://www.kron4.com/health/coronavirus/techie-teens-design-covid-19-tracking-website-to-help-bay-area-communities/
