@@ -17,13 +17,15 @@ npm run preview   # serve dist/ locally
 
 | To change | Edit |
 | --- | --- |
-| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap. |
-| Press, video, recognition | `src/content/media/media.yaml`. `featured: true` shows an item on the home page. |
-| Roles and education | `src/data/experience.yaml`. Feeds the home page, `/resume/`, and the terminal. |
-| Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`. |
+| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap; local dev shows it with `[DRAFT]` in front of the title. |
+| Press, video, recognition | `src/content/media/media.yaml`. |
+| Roles and education | `src/data/experience.yaml`. Feeds the home page, `/experience/`, and the terminal. |
+| Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`; keep the two in step. |
 | Resume PDF | Replace `public/files/resume.pdf`. |
 | Colors, type, layout | `src/styles/global.css` |
 | Portrait | `src/assets/profile.png`. The untouched original is in `archive/` and is never published. |
+
+The home page shows the newest four items from the last four years in Experience, Media, and Writing. The dates are checked at each build. To change either number, edit `RECENT_COUNT` and `RECENT_YEARS` in `src/lib/content.ts`.
 
 ## Terminal
 
