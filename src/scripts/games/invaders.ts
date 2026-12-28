@@ -343,7 +343,8 @@ class World {
         this.bonus &&
         x >= this.bonus.x &&
         x <= this.bonus.x + spriteWidth(BONUS) &&
-        y < BONUS_Y + BONUS.length
+        y < BONUS_Y + BONUS.length &&
+        y + SHOT_LENGTH > BONUS_Y
       ) {
         this.bonus = undefined;
         this.addScore(100 + 50 * Math.floor(Math.random() * 3));
@@ -694,14 +695,18 @@ function start({ container, onExit, reducedMotion }: GameContext): () => void {
     draw();
   }
 
+  /** Saves the score if it is a new best, and returns whether it was. */
+  function keepBest(): boolean {
+    if (world.score <= best) return false;
+    best = world.score;
+    saveBest(best);
+    return true;
+  }
+
   function finish(): void {
     stop();
     state = 'over';
-    const record = world.score > best;
-    if (record) {
-      best = world.score;
-      saveBest(best);
-    }
+    const record = keepBest();
     const summary = `Score ${world.score}, wave ${world.wave}`;
     showPanel('Game over', `${summary}. ${record ? 'New best' : `Best ${best}`}`, 'Play again');
   }
@@ -858,6 +863,25 @@ function start({ container, onExit, reducedMotion }: GameContext): () => void {
     () => shoot(false),
   );
 
+  // A keyboard or screen reader presses a control with a click, which gives a short press.
+  let pulse: number | undefined;
+  const press = (control: HTMLElement, on: () => void, off: () => void) =>
+    control.addEventListener(
+      'click',
+      (event) => {
+        // Pointer clicks have a count, and hold() has already handled them.
+        if (event.detail > 0 || state !== 'playing') return;
+        clearTimeout(pulse);
+        release();
+        on();
+        pulse = window.setTimeout(off, 150);
+      },
+      { signal },
+    );
+  press(left, () => steer(-1), () => steer(0));
+  press(right, () => steer(1), () => steer(0));
+  press(fire, () => shoot(true), () => shoot(false));
+
   /* Changes around the game */
 
   const recolor = () => {
@@ -881,7 +905,10 @@ function start({ container, onExit, reducedMotion }: GameContext): () => void {
   resize.observe(output);
 
   return () => {
+    // Covers every way out mid-game: Q, Exit game, and closing the terminal.
+    keepBest();
     stop();
+    clearTimeout(pulse);
     listeners.abort();
     resize.disconnect();
     container.replaceChildren();
