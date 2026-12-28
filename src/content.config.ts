@@ -22,6 +22,7 @@ const media = defineCollection({
     venue: z.string(),
     category: z.enum(['Press', 'Video', 'Podcast', 'Recognition', 'Feature']),
     date: z.coerce.date(),
+    /** Not shown on the site. Kept in case summaries come back. */
     excerpt: z.string(),
     link: z.url(),
   }),

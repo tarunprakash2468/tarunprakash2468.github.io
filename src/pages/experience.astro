@@ -4,12 +4,10 @@ import ExternalLink from '../components/ExternalLink.astro';
 import Icons from '../components/Icons.astro';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getExperience } from '../lib/content';
+import { getExperience, getRoles } from '../lib/content';
 
 const sections = [
-  { id: 'recent', heading: 'Recent', entries: await getExperience('professional') },
-  { id: 'venture', heading: 'Venture', entries: await getExperience('venture') },
-  { id: 'earlier', heading: 'Earlier', entries: await getExperience('earlier') },
+  { id: 'work', heading: 'Work', entries: await getRoles() },
   { id: 'education', heading: 'Education', entries: await getExperience('education') },
 ];
 ---
