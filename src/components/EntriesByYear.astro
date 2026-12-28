@@ -1,0 +1,24 @@
+---
+import type { Essay, MediaItem } from '../lib/content';
+import EntryList from './EntryList.astro';
+
+interface Props {
+  /** Newest first. */
+  entries: (Essay | MediaItem)[];
+}
+
+const years = new Map<number, Props['entries']>();
+for (const entry of Astro.props.entries) {
+  const year = entry.data.date.getUTCFullYear();
+  years.set(year, [...(years.get(year) ?? []), entry]);
+}
+---
+
+{
+  [...years].map(([year, entries]) => (
+    <section class="section" aria-labelledby={`y${year}`}>
+      <h2 id={`y${year}`}>{year}</h2>
+      <EntryList entries={entries} />
+    </section>
+  ))
+}
