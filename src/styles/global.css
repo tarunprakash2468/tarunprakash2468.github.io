@@ -371,12 +371,6 @@ html:not([data-js]) .js-only {
   letter-spacing: -0.02em;
 }
 
-.hero-role {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 1.1875rem;
-}
-
 .hero-links {
   display: flex;
   flex-wrap: wrap;
@@ -405,12 +399,17 @@ html:not([data-js]) .js-only {
   margin-top: 1.1em;
 }
 
-.more {
-  margin-top: 1.15rem;
+.section-link {
+  display: inline-block;
+  color: var(--ink);
+  text-underline-offset: 0.25em;
+}
+
+.section-link span {
+  color: var(--accent);
 }
 
 /* Padding gives standalone links a comfortable tap target. */
-.more a,
 .hero-links a,
 .share > * {
   display: inline-block;
@@ -442,7 +441,6 @@ html:not([data-js]) .js-only {
 
 .entry-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.1rem 1.5rem;
@@ -450,7 +448,7 @@ html:not([data-js]) .js-only {
 
 .entry-head .mono,
 .entry-head time {
-  flex: 0 1 auto;
+  flex: none;
 }
 
 @media (max-width: 800px) {

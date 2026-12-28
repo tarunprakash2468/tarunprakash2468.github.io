@@ -1,0 +1,54 @@
+---
+import { essayPath, type Essay, type MediaItem } from '../lib/content';
+import { formatMonth, isoDate } from '../lib/dates';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  /** Essays, media items, or both. They all look the same. */
+  entries: (Essay | MediaItem)[];
+}
+
+const { entries } = Astro.props;
+
+const rows = entries.map((entry) =>
+  entry.collection === 'media'
+    ? {
+        title: entry.data.title,
+        href: entry.data.link,
+        external: true,
+        sub: `${entry.data.category} · ${entry.data.venue}`,
+        date: entry.data.date,
+      }
+    : {
+        title: entry.data.title,
+        href: essayPath(entry),
+        external: false,
+        sub: entry.data.subtitle,
+        date: entry.data.date,
+      },
+);
+---
+
+<ul class="ledger" role="list">
+  {
+    rows.map(({ title, href, external, sub, date }) => (
+      <li>
+        <div class="entry-head">
+          <h3 class="entry-title">
+            {external ? (
+              <ExternalLink href={href} class="quiet-link">
+                {title.split(/(COVID-19)/).map((part) => (part === 'COVID-19' ? <span class="nowrap">{part}</span> : part))}
+              </ExternalLink>
+            ) : (
+              <a class="quiet-link" href={href}>
+                {title}
+              </a>
+            )}
+          </h3>
+          <time datetime={isoDate(date)}>{formatMonth(date)}</time>
+        </div>
+        {sub && <p class="entry-sub">{sub}</p>}
+      </li>
+    ))
+  }
+</ul>
