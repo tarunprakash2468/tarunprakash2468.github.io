@@ -1,0 +1,49 @@
+import { defineCollection } from 'astro:content';
+import { glob, file } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const writing = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string().optional(),
+    date: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+const media = defineCollection({
+  loader: file('./src/content/media/media.yaml'),
+  schema: z.object({
+    id: z.string(),
+    title: z.string(),
+    venue: z.string(),
+    category: z.enum(['Press', 'Video', 'Podcast', 'Recognition', 'Feature']),
+    date: z.coerce.date(),
+    excerpt: z.string(),
+    link: z.url(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const yearMonth = z.string().regex(/^\d{4}-\d{2}$/, 'Use YYYY-MM');
+
+const experience = defineCollection({
+  loader: file('./src/data/experience.yaml'),
+  schema: z.object({
+    id: z.string(),
+    group: z.enum(['professional', 'venture', 'earlier', 'education']),
+    org: z.string(),
+    role: z.string(),
+    note: z.string().optional(),
+    location: z.string(),
+    start: yearMonth.optional(),
+    /** Leave out for a current role. */
+    end: yearMonth.optional(),
+    highlights: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { writing, media, experience };

@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const id = site.ga4Id;
+---
+
+{
+  import.meta.env.PROD && (
+    <Fragment>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
+      <script is:inline define:vars={{ id }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', id);
+      </script>
+    </Fragment>
+  )
+}

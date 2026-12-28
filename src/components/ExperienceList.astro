@@ -1,0 +1,36 @@
+---
+import type { Experience } from '../lib/content';
+import { formatRange } from '../lib/dates';
+
+interface Props {
+  entries: Experience[];
+  /** Adds location and highlights, for the resume page. */
+  detailed?: boolean;
+}
+
+const { entries, detailed = false } = Astro.props;
+---
+
+<ul class="ledger" role="list">
+  {
+    entries.map(({ data }) => (
+      <li>
+        <div class="entry-head">
+          <h3 class="entry-title">{data.org}</h3>
+          <span class="mono">{formatRange(data.start, data.end)}</span>
+        </div>
+        <p class="entry-sub">
+          {[data.role, detailed ? data.location : data.note].filter(Boolean).join(', ')}
+        </p>
+        {detailed && data.note && <p class="entry-text">{data.note}</p>}
+        {detailed && data.highlights.length > 0 && (
+          <ul class="entry-list">
+            {data.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ul>
