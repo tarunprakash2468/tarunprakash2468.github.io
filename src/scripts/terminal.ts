@@ -223,15 +223,6 @@ export function mountTerminal(dialog: HTMLDialogElement): void {
           ]),
       ),
     },
-    writing: {
-      description: 'List essays',
-      run: withData(({ writing }) => [
-        list(
-          'Writing',
-          writing.map(({ title, date, url }) => el('li', '', link(title, url), detail(date))),
-        ),
-      ]),
-    },
     media: {
       description: 'List press, video, and recognition',
       run: withData(({ media }) => [
@@ -240,6 +231,15 @@ export function mountTerminal(dialog: HTMLDialogElement): void {
           media.map(({ title, venue, category, date, url }) =>
             el('li', '', link(title, url), detail(venue, category, date)),
           ),
+        ),
+      ]),
+    },
+    writing: {
+      description: 'List essays',
+      run: withData(({ writing }) => [
+        list(
+          'Writing',
+          writing.map(({ title, date, url }) => el('li', '', link(title, url), detail(date))),
         ),
       ]),
     },

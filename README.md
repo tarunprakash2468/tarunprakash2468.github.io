@@ -17,7 +17,7 @@ npm run preview   # serve dist/ locally
 
 | To change | Edit |
 | --- | --- |
-| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site, feed, and sitemap. |
+| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap. |
 | Press, video, recognition | `src/content/media/media.yaml`. `featured: true` shows an item on the home page. |
 | Roles and education | `src/data/experience.yaml`. Feeds the home page, `/resume/`, and the terminal. |
 | Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`. |
