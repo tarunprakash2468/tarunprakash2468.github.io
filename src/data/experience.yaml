@@ -1,0 +1,87 @@
+# Single source for the home page, /resume/ and the terminal's `career` command.
+# Within each group, entries are sorted by date, newest first.
+# Everything here is public. Keep phone number and clearance in the PDF only.
+
+- id: nominal
+  group: professional
+  org: Nominal
+  role: Mission Operations Engineer
+  location: Los Angeles, CA
+  start: 2025-09
+  highlights:
+    - Lead on-site deployment and operation of Nominal for aerospace and defense customers, ingesting high-rate telemetry across live operations, tests, demos, and pilots.
+    - Built and delivered a repeatable, on-site training program for engineers and operators.
+    - Leading a company-wide initiative to embed software engineers with customers through forward-deployed engineering rotations.
+
+- id: spacewerx
+  group: professional
+  org: SpaceWERX
+  role: Fellow
+  note: NobleReach Scholar
+  location: El Segundo, CA
+  start: 2025-05
+  end: 2025-08
+  highlights:
+    - Executed transition reporting for STRATFI/TACFI investments, developing quad charts, milestone schedules, and risk mitigation plans.
+    - Advanced SBIR/STTR technology transitions into operational use with startup founders, investors, and senior leadership.
+
+- id: space-force
+  group: professional
+  org: U.S. Space Force, Space Systems Command
+  role: Structures Engineer
+  note: NobleReach Scholar
+  location: El Segundo, CA
+  start: 2024-09
+  end: 2025-08
+  highlights:
+    - Certified four National Security Space Launch Falcon 9 missions as primary reviewer for dynamics and actuation hardware readiness.
+    - Resolved Falcon 9 engineering changes and flight anomalies by evaluating test and flight data against mission assurance standards.
+
+- id: nize-systems
+  group: venture
+  org: Nize Systems
+  role: Cofounder & COO
+  location: Pleasanton, CA
+  start: 2018-08
+  end: 2024-07
+  highlights:
+    - Launched four edtech products that streamline school administrative workflows.
+    - Deployed 100 devices per school, integrating software and hardware to overcome network and device provisioning challenges.
+
+- id: spacex
+  group: earlier
+  org: SpaceX
+  role: Propulsion Engineering Intern
+  location: Hawthorne, CA
+  start: 2023-05
+  end: 2023-08
+  highlights:
+    - Enabled flight-like testing for a NASA Artemis propulsion program by leading integration of a four-stage compressor system.
+
+- id: tesla
+  group: earlier
+  org: Tesla
+  role: Mechanical Design Engineering Intern
+  location: Palo Alto, CA
+  start: 2022-05
+  end: 2022-08
+  highlights:
+    - Designed a motor dyno fixture with integrated cooling channels, improving both production testing and engineering validation.
+
+- id: zucrow
+  group: earlier
+  org: Maurice J. Zucrow Laboratories
+  role: Propulsion Test Engineer
+  location: West Lafayette, IN
+  start: 2021-05
+  end: 2022-05
+  highlights:
+    - Led hazardous propulsion test operations, executing 10 hot-fire tests per day while monitoring 100 data channels per test.
+
+- id: purdue
+  group: education
+  org: Purdue University
+  role: B.S. Mechanical Engineering
+  note: Minor in Organizational Leadership; Certificate in Entrepreneurship and Innovation
+  location: West Lafayette, IN
+  end: 2024-05

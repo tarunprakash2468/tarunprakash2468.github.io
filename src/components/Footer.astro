@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import ExternalLink from './ExternalLink.astro';
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div>
+      <p>{site.name}, {site.location}</p>
+      <ul role="list">
+        <li><a href={`mailto:${site.email}`}>Email</a></li>
+        <li><ExternalLink href={site.linkedin}>LinkedIn</ExternalLink></li>
+        <li><a href="/feed.xml">RSS</a></li>
+        <li class="js-only">
+          <button
+            class="terminal-trigger"
+            type="button"
+            data-terminal-open
+            aria-haspopup="dialog"
+            title="Open the terminal (` or ⌘K)"
+          >
+            <span aria-hidden="true">&gt;_ </span>Terminal
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
