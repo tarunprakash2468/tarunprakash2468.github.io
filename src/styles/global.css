@@ -89,6 +89,7 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
 }
 
 main {
@@ -188,6 +189,10 @@ time,
   color: var(--muted);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -261,8 +266,9 @@ html:not([data-js]) .js-only {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: clamp(0.9rem, 4vw, 1.75rem);
+  gap: 0 clamp(0.9rem, 4vw, 1.75rem);
   margin-right: -0.6rem;
   font-size: 0.9375rem;
 }
@@ -315,7 +321,7 @@ html:not([data-js]) .js-only {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.5rem 2.5rem;
+  padding-block: 1rem 2rem;
   border-top: 1px solid var(--border);
   color: var(--muted);
 }
@@ -324,12 +330,13 @@ html:not([data-js]) .js-only {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.5rem;
+  gap: 0 1.5rem;
 }
 
 .site-footer a,
 .site-footer button {
-  padding-block: 0.25rem;
+  display: inline-block;
+  padding-block: 0.6rem;
   color: var(--muted);
   text-decoration: none;
 }
@@ -367,8 +374,8 @@ html:not([data-js]) .js-only {
 .hero-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.75rem;
+  gap: 0 1.5rem;
+  margin-top: 1.15rem;
 }
 
 .portrait img {
@@ -393,7 +400,15 @@ html:not([data-js]) .js-only {
 }
 
 .more {
-  margin-top: 1.75rem;
+  margin-top: 1.15rem;
+}
+
+/* Padding gives standalone links a comfortable tap target. */
+.more a,
+.hero-links a,
+.share > * {
+  display: inline-block;
+  padding-block: 0.6rem;
 }
 
 @media (max-width: 720px) {
@@ -429,7 +444,13 @@ html:not([data-js]) .js-only {
 
 .entry-head .mono,
 .entry-head time {
-  flex: none;
+  flex: 0 1 auto;
+}
+
+@media (max-width: 800px) {
+  .entry-head {
+    flex-direction: column;
+  }
 }
 
 .entry-title {
@@ -554,8 +575,8 @@ html:not([data-js]) .js-only {
 .share {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.25rem;
+  gap: 0 1.5rem;
+  padding-block: 0.65rem;
   font-size: 0.9375rem;
 }
 
@@ -627,8 +648,7 @@ html:not([data-js]) .js-only {
   .site-footer,
   .skip-link,
   .reading-progress,
-  .share,
-  .pager,
+  .essay-foot,
   .no-print,
   dialog {
     display: none !important;
@@ -655,6 +675,10 @@ html:not([data-js]) .js-only {
 
   .ledger > li {
     break-inside: avoid;
+  }
+
+  .prose > :is(h2, h3) {
+    break-after: avoid;
   }
 
   .ledger > li + li {
