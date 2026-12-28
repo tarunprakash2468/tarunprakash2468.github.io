@@ -371,12 +371,6 @@ html:not([data-js]) .js-only {
   letter-spacing: -0.02em;
 }
 
-.hero-role {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 1.1875rem;
-}
-
 .hero-links {
   display: flex;
   flex-wrap: wrap;
