@@ -4,7 +4,7 @@ Source for [tarunprakash2468.github.io](https://tarunprakash2468.github.io/), bu
 
 ## Run it
 
-Needs Node 22.12 or newer.
+Needs Node 22.23.4 or newer.
 
 ```bash
 npm install

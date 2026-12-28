@@ -5,6 +5,8 @@ export default defineConfig({
   site: 'https://tarunprakash2468.github.io',
   output: 'static',
   trailingSlash: 'always',
+  // Keep spaces between inline elements. Astro 7's default strips them at line breaks.
+  compressHTML: true,
   integrations: [sitemap()],
   // URLs from the previous Jekyll site.
   redirects: {

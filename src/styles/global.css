@@ -619,7 +619,9 @@ html:not([data-js]) .js-only {
       background: var(--accent);
       transform-origin: 0 50%;
       animation: reading-progress linear both;
-      animation-timeline: scroll(root);
+      /* Through a variable, or the CSS minifier folds it into `animation`, which browsers reject. */
+      --timeline: scroll(root);
+      animation-timeline: var(--timeline);
     }
 
     @keyframes reading-progress {
