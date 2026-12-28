@@ -70,7 +70,11 @@ interface GameSlot {
 // To enable a game, add its loader to the slot: load: () => import('./games/rocket')
 const games: Record<GameId, GameSlot> = {
   rocket: { title: 'Rocket', description: 'Launch-to-orbit game, coming in Phase 2' },
-  rover: { title: 'Rover', description: 'Drive a rover through my career, coming in Phase 2' },
+  rover: {
+    title: 'Rover',
+    description: 'Drive a rover through my career',
+    load: () => import('./games/rover'),
+  },
   invaders: { title: 'Invaders', description: 'Arcade game, coming in Phase 2' },
 };
 

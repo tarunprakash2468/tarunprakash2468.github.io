@@ -21,6 +21,7 @@ npm run preview   # serve dist/ locally
 | Press, video, recognition | `src/content/media/media.yaml`. `featured: true` shows an item on the home page. |
 | Roles and education | `src/data/experience.yaml`. Feeds the home page, `/resume/`, and the terminal. |
 | Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`. |
+| Stops in the rover game | `src/data/rover.ts` sets the order. The facts come from `experience.yaml`. |
 | Resume PDF | Replace `public/files/resume.pdf`. |
 | Colors, type, layout | `src/styles/global.css` |
 | Portrait | `src/assets/profile.png`. The untouched original is in `archive/` and is never published. |
