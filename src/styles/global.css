@@ -360,15 +360,21 @@ html:not([data-js]) .js-only {
 .hero {
   display: grid;
   grid-template-columns: 1fr 13rem;
-  gap: 2.5rem clamp(2rem, 6vw, 4.5rem);
-  align-items: start;
+  gap: 2rem clamp(2rem, 6vw, 4.5rem);
+  align-items: center;
   padding-block: clamp(2.5rem, 7vw, 5rem) var(--section);
 }
 
 .hero h1 {
-  font-size: clamp(2.125rem, 1.6rem + 2.2vw, 2.875rem);
-  line-height: 1.14;
-  text-wrap: pretty;
+  font-size: clamp(2.75rem, 1.75rem + 4.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero-role {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 1.1875rem;
 }
 
 .hero-links {
