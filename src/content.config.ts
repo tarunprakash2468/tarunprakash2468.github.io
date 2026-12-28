@@ -24,7 +24,6 @@ const media = defineCollection({
     date: z.coerce.date(),
     excerpt: z.string(),
     link: z.url(),
-    featured: z.boolean().default(false),
   }),
 });
 

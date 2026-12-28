@@ -7,11 +7,11 @@ import ExternalLink from '../components/ExternalLink.astro';
 import MediaList from '../components/MediaList.astro';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getEssays, getExperience, getMedia } from '../lib/content';
+import { getEssays, getMedia, getRoles, recent, roleDate } from '../lib/content';
 
-const experience = [...(await getExperience('professional')), ...(await getExperience('venture'))];
-const essays = (await getEssays()).slice(0, 3);
-const media = (await getMedia()).filter(({ data }) => data.featured);
+const experience = recent(await getRoles(), roleDate);
+const media = recent(await getMedia(), ({ data }) => data.date);
+const essays = recent(await getEssays(), ({ data }) => data.date);
 
 const jsonLd = {
   '@type': 'Person',

@@ -5,7 +5,6 @@
   date: 2025-08-19
   excerpt: Featured at Fed Supernova 2025 during AFWERX industry office hours.
   link: https://www.dvidshub.net/image/9266366/afwerx-connects-with-industry-during-office-hours-fed-supernova-2025
-  featured: true
 
 - id: 2024-11-youtube-noblereach
   title: "Innovating for America: Tarun Prakash on NobleReach Scholars"
@@ -14,7 +13,6 @@
   date: 2024-11-01
   excerpt: Video interview about my year as a NobleReach Scholar, working between technology and government.
   link: https://www.youtube.com/watch?v=oU5tYmvUCkE
-  featured: true
 
 - id: 2023-12-berkeley-collider-cup
   title: Announcing the winners for Collider Cup XIII!
@@ -23,7 +21,6 @@
   date: 2023-12-01
   excerpt: Recognized as a winner at UC Berkeley's Collider Cup XIII competition.
   link: https://scet.berkeley.edu/announcing-the-winners-for-collider-cup-xiii/
-  featured: true
 
 - id: 2022-10-purdue-space-program-rocket
   title: Purdue Space Program launches liquid methane rocket twice in one weekend
