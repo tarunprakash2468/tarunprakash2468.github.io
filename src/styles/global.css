@@ -441,7 +441,6 @@ html:not([data-js]) .js-only {
 
 .entry-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.1rem 1.5rem;
@@ -449,7 +448,7 @@ html:not([data-js]) .js-only {
 
 .entry-head .mono,
 .entry-head time {
-  flex: 0 1 auto;
+  flex: none;
 }
 
 @media (max-width: 800px) {

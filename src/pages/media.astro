@@ -1,9 +1,7 @@
 ---
-import MediaList from '../components/MediaList.astro';
+import EntriesByYear from '../components/EntriesByYear.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getMedia } from '../lib/content';
-
-const media = await getMedia();
 ---
 
 <BaseLayout title="Media" description="Press, video, podcast, and recognition featuring Tarun Prakash.">
@@ -11,6 +9,6 @@ const media = await getMedia();
     <header class="page-head">
       <h1>Media</h1>
     </header>
-    <MediaList items={media} excerpts headingLevel="h2" />
+    <EntriesByYear entries={await getMedia()} />
   </div>
 </BaseLayout>

@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Essay = CollectionEntry<'writing'>;
+export type MediaItem = CollectionEntry<'media'>;
 export type Experience = CollectionEntry<'experience'>;
 export type ExperienceGroup = Experience['data']['group'];
 
