@@ -1,23 +1,23 @@
-import { getPreference, getTheme, onSystemChange, setPreference, systemTheme } from './theme';
+import { getTheme, onSystemChange, setPreference, systemTheme } from './theme';
 
 /* ---------- Theme toggle: system, or the opposite of system ---------- */
 
 const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
+const opposite = () => (getTheme() === 'dark' ? 'light' : 'dark');
+
 function syncToggle(): void {
   if (!toggle) return;
-  const label =
-    getPreference() === 'system'
-      ? `Switch to ${systemTheme() === 'dark' ? 'light' : 'dark'} theme`
-      : 'Use system theme';
+  const label = `Switch to ${opposite()} theme`;
   toggle.dataset.theme = getTheme();
   toggle.setAttribute('aria-label', label);
   toggle.title = label;
 }
 
 toggle?.addEventListener('click', () => {
-  if (getPreference() !== 'system') setPreference('system');
-  else setPreference(systemTheme() === 'dark' ? 'light' : 'dark');
+  // Going back to the system's own theme clears the override, so it follows the system again.
+  const next = opposite();
+  setPreference(next === systemTheme() ? 'system' : next);
 });
 document.addEventListener('themechange', syncToggle);
 onSystemChange(syncToggle);
@@ -83,14 +83,15 @@ if (dialog) {
 
   // Safari has no closedby yet. Close only when the press starts and ends outside.
   if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = ({ clientX: x, clientY: y }: PointerEvent) => {
+    const outside = ({ clientX: x, clientY: y }: MouseEvent) => {
       const box = dialog.getBoundingClientRect();
       return x < box.left || x > box.right || y < box.top || y > box.bottom;
     };
     let pressedOutside = false;
     dialog.addEventListener('pointerdown', (event) => (pressedOutside = outside(event)));
-    dialog.addEventListener('pointerup', (event) => {
-      if (pressedOutside && outside(event)) dialog.close();
+    // Wait for click, not pointerup, or a tap also activates the link underneath.
+    dialog.addEventListener('click', (event) => {
+      if (pressedOutside && event.target === dialog && outside(event)) dialog.close();
       pressedOutside = false;
     });
   }

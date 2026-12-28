@@ -18,7 +18,7 @@ const { items, excerpts = false, headingLevel: Heading = 'h3' } = Astro.props;
       <li>
         <Heading class="entry-title">
           <ExternalLink href={data.link} class="quiet-link">
-            {data.title}
+            {data.title.split(/(COVID-19)/).map((part) => (part === 'COVID-19' ? <span class="nowrap">{part}</span> : part))}
           </ExternalLink>
         </Heading>
         {excerpts && <p class="entry-text">{data.excerpt}</p>}

@@ -1,6 +1,6 @@
 # Single source for the home page, /resume/ and the terminal's `career` command.
 # Within each group, entries are sorted by date, newest first.
-# Everything here is public. Keep phone number and clearance in the PDF only.
+# Everything here is public. Keep private details out of this file.
 
 - id: nominal
   group: professional
@@ -9,7 +9,7 @@
   location: Los Angeles, CA
   start: 2025-09
   highlights:
-    - Lead on-site deployment and operation of Nominal for aerospace and defense customers, ingesting high-rate telemetry across live operations, tests, demos, and pilots.
+    - Led on-site deployment and operation of Nominal for aerospace and defense customers, ingesting high-rate telemetry across live operations, tests, demos, and pilots.
     - Built and delivered a repeatable, on-site training program for engineers and operators.
     - Leading a company-wide initiative to embed software engineers with customers through forward-deployed engineering rotations.
 
@@ -45,7 +45,7 @@
   start: 2018-08
   end: 2024-07
   highlights:
-    - Launched four edtech products that streamline school administrative workflows.
+    - Launched four edtech products that streamlined school administrative workflows.
     - Deployed 100 devices per school, integrating software and hardware to overcome network and device provisioning challenges.
 
 - id: spacex
