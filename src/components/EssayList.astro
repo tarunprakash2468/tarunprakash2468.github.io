@@ -22,7 +22,6 @@ const { essays } = Astro.props;
           <time datetime={isoDate(essay.data.date)}>{formatDate(essay.data.date)}</time>
         </div>
         {essay.data.subtitle && <p class="entry-sub">{essay.data.subtitle}</p>}
-        {essay.data.draft && <p class="mono">Draft, visible in local dev only</p>}
       </li>
     ))
   }
