@@ -374,9 +374,9 @@ function start(ctx: GameContext, data: RoverStop[], signal: AbortSignal): () => 
     if (!nextStop() && !finished) {
       finished = true;
       const done = html('section');
-      const more = html('a', '', 'full resume');
-      more.href = '/resume/';
-      const text = html('p', '', `That was all ${stops.length} stops. The details are in the `);
+      const more = html('a', '', 'Experience page');
+      more.href = '/experience/';
+      const text = html('p', '', `That was all ${stops.length} stops. The details are on the `);
       text.append(more, '.');
       done.append(text);
       panel.append(done);
