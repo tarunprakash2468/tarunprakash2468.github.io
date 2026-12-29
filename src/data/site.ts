@@ -22,7 +22,7 @@ export const nav = [
 export const bio = [
   "I'm a Mission Operations Engineer at Nominal, the company behind the hardware intelligence platform that engineering teams use to test, manufacture, and operate mission-critical systems. I focus on aerospace and defense, where I own customer relationships from deployment and onboarding through long-term success, making sure each team gets real value from Nominal.",
   "I've seen what it takes to bring new technology into the world as both a founder and an engineer. I co-founded Nize Systems, an edtech company, and studied mechanical engineering at Purdue. At SpaceX and Tesla, I learned how great engineers solve problems quickly, moving from design to build, test, and operation in ways that are faster, cheaper, and safer.",
-  'I then joined the U.S. government as a NobleReach Scholar, a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. With the U.S. Space Force and its innovation arm, SpaceWERX, I helped certify Falcon 9 launch vehicles for national security missions and bring startup technology into government use.',
+  'I then joined the U.S. government as a NobleReach Scholar, through a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. With the U.S. Space Force and its innovation arm, SpaceWERX, I helped certify Falcon 9 launch vehicles for national security missions and bring startup technology into government use.',
 ] as const;
 
 export const focus =
