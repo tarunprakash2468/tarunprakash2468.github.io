@@ -4,12 +4,14 @@ import ExternalLink from '../components/ExternalLink.astro';
 import Icons from '../components/Icons.astro';
 import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getExperience, getRoles } from '../lib/content';
+import { getExperience, type Experience } from '../lib/content';
 
-const sections = [
-  { id: 'work', heading: 'Work', entries: await getRoles() },
-  { id: 'education', heading: 'Education', entries: await getExperience('education') },
-];
+// By the year each one ended. Anything ongoing goes under "Present".
+const years = new Map<string, Experience[]>();
+for (const entry of await getExperience()) {
+  const year = entry.data.end?.slice(0, 4) ?? 'Present';
+  years.set(year, [...(years.get(year) ?? []), entry]);
+}
 ---
 
 <BaseLayout
@@ -27,9 +29,9 @@ const sections = [
       </p>
     </header>
     {
-      sections.map(({ id, heading, entries }) => (
-        <section class="section" aria-labelledby={id}>
-          <h2 id={id}>{heading}</h2>
+      [...years].map(([year, entries]) => (
+        <section class="section" aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
           <ExperienceList entries={entries} detailed />
         </section>
       ))
