@@ -3,6 +3,11 @@ title: 'The Bridge Between Tech and Government'
 subtitle: 'My time as a NobleReach Scholar'
 date: 2025-07-25
 tags: [Public service, Space, National security]
+alsoOn:
+  - name: NobleReach
+    link: https://noblereach.org/stories/the-bridge-between-tech-and-government-my-time-as-a-noblereach-scholar/
+  - name: Substack
+    link: https://tarunprakash2468.substack.com/p/the-bridge-between-tech-and-government
 ---
 
 ## Introduction

@@ -3,6 +3,9 @@ title: 'Lessons From a Year Inside the U.S. Government'
 subtitle: 'What national security space launches and startup innovation taught me about mission, speed, and impact'
 date: 2025-09-11
 tags: [National security, Space, Startups]
+alsoOn:
+  - name: Substack
+    link: https://tarunprakash2468.substack.com/p/lessons-from-a-year-inside-the-us
 ---
 
 ## Introduction
