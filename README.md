@@ -29,7 +29,7 @@ The home page shows the newest four items from the last four years in Experience
 
 ## Terminal
 
-The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on first open only. `rocket` is a launch-to-orbit game: `games/rocket.ts` draws it, and `games/rocket-flight.ts` holds the vehicle numbers and flight model. `rover` drives between career stops: `src/data/rover.ts` sets their order, and the facts come from `experience.yaml`. To add another game, write `src/scripts/games/<name>.ts` with a default export that matches `GameModule` in `types.ts`, then add its `load` function to the `games` registry in `src/scripts/terminal.ts`.
+The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on first open only. `rocket` is a launch-to-orbit game: `games/rocket.ts` draws it, and `games/rocket-flight.ts` holds the vehicle numbers and flight model. `rover` is a 3D collecting game: `games/rover.ts` runs it, and `games/rover/mementos.ts` holds the things to find. To add another game, write `src/scripts/games/<name>.ts` with a default export that matches `GameModule` in `types.ts`, then add its `load` function to the `games` registry in `src/scripts/terminal.ts`.
 
 ## Deploys
 

@@ -1,39 +1,29 @@
 import {
   BufferAttribute,
-  CatmullRomCurve3,
   IcosahedronGeometry,
   InstancedMesh,
   Mesh,
   Object3D,
   PlaneGeometry,
   Vector3,
-  type BufferGeometry,
+  type Matrix4,
 } from 'three';
 import type { Palette } from './palette';
 
-const SIZE = 170;
-const SEGMENTS = 240;
+const SIZE = 216;
+const SEGMENTS = 260;
 const CELL = SIZE / SEGMENTS;
 /** The drivable area ends where the outer rim rises. */
-export const WORLD_RADIUS = 62;
-const PAD_HEIGHT = 0.25;
+export const WORLD_RADIUS = 80;
 const CONTOUR_INTERVAL = 0.5;
-const SAMPLES_PER_LEG = 48;
 
-export interface Obstacle {
+export interface Spot {
   x: number;
   z: number;
-  radius: number;
 }
 
-export interface Site {
-  /** Where the rover parks. */
-  x: number;
-  z: number;
-  /** Index of the parking spot in `path`. */
-  index: number;
-  /** Where the landmark stands: left of the route, just past the parking spot. */
-  landmark: { x: number; z: number; heading: number };
+export interface Obstacle extends Spot {
+  radius: number;
 }
 
 /** Small seeded generator, so the terrain is the same on every visit. */
@@ -69,38 +59,39 @@ function valueNoise(random: () => number): (x: number, z: number) => number {
   };
 }
 
-// The route spirals clockwise, so every landmark stands on the outside of the turn.
-const START: [number, number] = [-30, 44];
-const PARKING: [number, number][] = [
-  [-40, 12],
-  [-20, -30],
-  [20, -32],
-  [38, 2],
-  [14, 26],
-];
+const ring = (count: number, radius: number, offset: number): Spot[] =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = ((i + offset) / count) * Math.PI * 2;
+    return { x: Math.sin(angle) * radius, z: Math.cos(angle) * radius };
+  });
+
+/** Level pads where a memento can stand. There are more than there are mementos. */
+export const PADS: readonly Spot[] = [...ring(4, 32, 0.5), ...ring(8, 62, 0)];
 
 const CRATERS = [
-  { x: -2, z: -4, radius: 13, depth: 2.6 },
-  { x: -14, z: 25, radius: 6, depth: 1.3 },
-  { x: 3, z: -48, radius: 7, depth: 1.5 },
-  { x: 38, z: 38, radius: 9, depth: 2 },
-  { x: -48, z: -20, radius: 6, depth: 1.4 },
-  { x: 18, z: 5, radius: 4, depth: 0.8 },
+  { x: 2, z: 38, radius: 11, depth: 2.6 },
+  { x: -40, z: 2, radius: 10, depth: 2.4 },
+  { x: 41, z: -4, radius: 8, depth: 2 },
+  { x: -4, z: -40, radius: 9, depth: 2.2 },
+  { x: 28, z: 52, radius: 6, depth: 1.4 },
+  { x: -52, z: -26, radius: 6, depth: 1.5 },
+  { x: 54, z: 24, radius: 5, depth: 1.2 },
+  { x: -26, z: 50, radius: 5, depth: 1.2 },
 ];
 
 export class Terrain {
-  readonly path: Vector3[] = [];
-  readonly sites: Site[] = [];
-  readonly obstacles: Obstacle[] = [];
+  /** Boulders big enough to stop the rover. */
+  readonly boulders: Obstacle[] = [];
   readonly objects: Object3D[] = [];
   private readonly heights = new Float32Array((SEGMENTS + 1) ** 2);
   private readonly random = seeded(2468);
+  private readonly decalObject = new Object3D();
+  private readonly decalNormal = new Vector3();
+  private readonly decalAhead = new Vector3();
 
-  constructor(palette: Palette, stopCount: number) {
-    this.layOutRoute(Math.min(stopCount, PARKING.length));
+  constructor(palette: Palette) {
     this.fillHeights();
-    for (const point of this.path) point.y = this.height(point.x, point.z);
-    this.objects.push(this.buildGround(palette), this.buildRoute(palette), this.buildRocks(palette));
+    this.objects.push(this.buildGround(palette), this.buildRocks(palette));
   }
 
   /** Ground height, read from the same grid the mesh is built from. */
@@ -126,41 +117,17 @@ export class Terrain {
       .normalize();
   }
 
-  nearestPathIndex(x: number, z: number): number {
-    let best = 0;
-    let distance = Infinity;
-    this.path.forEach((point, index) => {
-      const d = Math.hypot(point.x - x, point.z - z);
-      if (d < distance) {
-        distance = d;
-        best = index;
-      }
-    });
-    return best;
-  }
-
-  private layOutRoute(count: number): void {
-    const controls = [START, ...PARKING.slice(0, count)].map(([x, z]) => new Vector3(x, 0, z));
-    const curve = new CatmullRomCurve3(controls, false, 'centripetal');
-    this.path.push(...curve.getPoints(count * SAMPLES_PER_LEG));
-
-    for (let stop = 1; stop <= count; stop++) {
-      const index = stop * SAMPLES_PER_LEG;
-      const { x, z } = curve.getPoint(stop / count);
-      const forward = curve.getTangent(stop / count);
-      const left = { x: forward.z, z: -forward.x };
-      this.sites.push({
-        x,
-        z,
-        index,
-        landmark: {
-          x: x + left.x * 4.6 + forward.x * 8,
-          z: z + left.z * 4.6 + forward.z * 8,
-          // Models face +z. Turn them back toward the parked rover.
-          heading: Math.atan2(-left.x * 4.6 - forward.x * 8, -left.z * 4.6 - forward.z * 8),
-        },
-      });
-    }
+  /** Matrix for something lying flat on the slope at x, z. */
+  decal(x: number, z: number, heading: number, lift: number): Matrix4 {
+    const object = this.decalObject;
+    this.normal(x, z, this.decalNormal);
+    object.position.set(x, this.height(x, z) + lift, z);
+    object.up.copy(this.decalNormal);
+    this.decalAhead.set(Math.sin(heading), 0, Math.cos(heading));
+    this.decalAhead.addScaledVector(this.decalNormal, -this.decalAhead.dot(this.decalNormal));
+    object.lookAt(this.decalAhead.add(object.position));
+    object.updateMatrix();
+    return object.matrix;
   }
 
   private fillHeights(): void {
@@ -169,31 +136,23 @@ export class Terrain {
       for (let ix = 0; ix <= SEGMENTS; ix++) {
         const x = (ix - SEGMENTS / 2) * CELL;
         const z = (iz - SEGMENTS / 2) * CELL;
-
-        let toRoute = Infinity;
-        for (const point of this.path) {
-          toRoute = Math.min(toRoute, Math.hypot(point.x - x, point.z - z));
-        }
-
-        const hills = noise(x / 19, z / 19) * 2.6 + noise(x / 8 + 9, z / 8 + 5) * 0.8;
-        const grain = noise(x / 2.6 + 31, z / 2.6 + 17) * 0.09;
-        let y = hills * mix(0.3, 1, smooth(3, 16, toRoute)) + grain;
+        const grain = noise(x / 2.6 + 31, z / 2.6 + 17) * 0.07;
+        let y = noise(x / 19, z / 19) * 2.6 + noise(x / 8 + 9, z / 8 + 5) * 0.8 + grain;
 
         for (const crater of CRATERS) {
           const r = Math.hypot(x - crater.x, z - crater.z) / crater.radius;
           if (r > 2) continue;
           const bowl = r < 1 ? (r * r - 1) * crater.depth : 0;
           const rim = Math.exp(-(((r - 1.05) / 0.22) ** 2)) * crater.depth * 0.4;
-          y += (bowl + rim) * smooth(1, 6, toRoute);
+          y += bowl + rim;
         }
 
-        for (const { landmark } of this.sites) {
-          const d = Math.hypot(x - landmark.x, z - landmark.z);
-          y = mix(PAD_HEIGHT, y, smooth(3.6, 8, d));
+        // The start and the pads sit between two contour lines, so they stay clean.
+        y = mix(0.25, y, smooth(5, 13, Math.hypot(x, z)));
+        for (const pad of PADS) {
+          y = mix(0.25, y, smooth(4.5, 10, Math.hypot(x - pad.x, z - pad.z)));
         }
-
-        const edge = Math.hypot(x, z);
-        y += smooth(WORLD_RADIUS - 4, SIZE / 2, edge) * 12;
+        y += smooth(WORLD_RADIUS - 5, SIZE / 2, Math.hypot(x, z)) * 14;
         this.heights[ix + iz * (SEGMENTS + 1)] = y;
       }
     }
@@ -237,50 +196,9 @@ export class Terrain {
     return ground;
   }
 
-  /** The dashed traverse line between stops. */
-  private buildRoute(palette: Palette): InstancedMesh {
-    const dash = new PlaneGeometry(0.16, 0.9).rotateX(-Math.PI / 2);
-    const spots: { x: number; z: number; heading: number }[] = [];
-    let travelled = 0;
-    this.path.forEach((point, i) => {
-      const next = this.path[i + 1];
-      if (!next) return;
-      travelled += point.distanceTo(next);
-      if (travelled < 2) return;
-      travelled = 0;
-      spots.push({
-        x: point.x,
-        z: point.z,
-        heading: Math.atan2(next.x - point.x, next.z - point.z),
-      });
-    });
-    const route = new InstancedMesh(dash, palette.warm, spots.length);
-    spots.forEach(({ x, z, heading }, i) => {
-      route.setMatrixAt(i, this.decal(x, z, heading, 0.05));
-    });
-    return route;
-  }
-
-  private readonly decalObject = new Object3D();
-  private readonly decalNormal = new Vector3();
-  private readonly decalAhead = new Vector3();
-
-  /** Matrix for something lying flat on the slope at x, z. */
-  decal(x: number, z: number, heading: number, lift: number) {
-    const object = this.decalObject;
-    this.normal(x, z, this.decalNormal);
-    object.position.set(x, this.height(x, z) + lift, z);
-    object.up.copy(this.decalNormal);
-    this.decalAhead.set(Math.sin(heading), 0, Math.cos(heading));
-    this.decalAhead.addScaledVector(this.decalNormal, -this.decalAhead.dot(this.decalNormal));
-    object.lookAt(this.decalAhead.add(object.position));
-    object.updateMatrix();
-    return object.matrix;
-  }
-
   private buildRocks(palette: Palette): InstancedMesh {
     const { random } = this;
-    const geometry: BufferGeometry = new IcosahedronGeometry(1, 0);
+    const geometry = new IcosahedronGeometry(1, 0);
     // Move shared corners together so the rocks look chipped but stay closed.
     const position = geometry.getAttribute('position') as BufferAttribute;
     const nudge = new Map<string, number>();
@@ -293,25 +211,24 @@ export class Terrain {
     }
     geometry.computeVertexNormals();
 
-    const count = 260;
+    const count = 420;
     const rocks = new InstancedMesh(geometry, palette.rock, count);
     const object = new Object3D();
     let placed = 0;
     while (placed < count) {
       const angle = random() * Math.PI * 2;
-      const reach = Math.sqrt(random()) * (WORLD_RADIUS + 8);
+      const reach = Math.sqrt(random()) * (WORLD_RADIUS + 10);
       const x = Math.cos(angle) * reach;
       const z = Math.sin(angle) * reach;
-      const size = 0.12 + random() ** 5 * 1.5;
-      const near = this.path[this.nearestPathIndex(x, z)];
-      if (near && Math.hypot(near.x - x, near.z - z) < 2.6 + size) continue;
-      if (this.sites.some(({ landmark: l }) => Math.hypot(l.x - x, l.z - z) < 5 + size)) continue;
+      const size = 0.12 + random() ** 4 * 1.7;
+      if (Math.hypot(x, z) < 8 + size) continue;
+      if (PADS.some((pad) => Math.hypot(pad.x - x, pad.z - z) < 7 + size)) continue;
       object.position.set(x, this.height(x, z) + size * 0.2, z);
       object.rotation.set(random() * 6, random() * 6, random() * 6);
       object.scale.set(size, size * 0.8, size * 1.1);
       object.updateMatrix();
       rocks.setMatrixAt(placed++, object.matrix);
-      if (size > 0.45) this.obstacles.push({ x, z, radius: size * 0.9 });
+      if (size > 0.5) this.boulders.push({ x, z, radius: size * 0.9 });
     }
     rocks.castShadow = true;
     rocks.receiveShadow = true;

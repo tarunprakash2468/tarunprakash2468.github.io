@@ -1,4 +1,11 @@
-import { Color, LineBasicMaterial, MeshLambertMaterial, type Material } from 'three';
+import {
+  Color,
+  DoubleSide,
+  LineBasicMaterial,
+  MeshBasicMaterial,
+  MeshLambertMaterial,
+  type Material,
+} from 'three';
 
 const tokens = [
   '--bg',
@@ -27,6 +34,8 @@ function readTokens(root: HTMLElement): Record<Token, Color> {
 /** The materials every model shares, colored from the site's theme. */
 export class Palette {
   readonly sky = new Color();
+  /** The same colors for 2D drawing. */
+  css = { sky: '', line: '', ink: '', muted: '', accent: '', warm: '' };
   readonly contour = { value: new Color() };
   readonly ground = new MeshLambertMaterial();
   readonly paper = new MeshLambertMaterial({ flatShading: true });
@@ -34,9 +43,19 @@ export class Palette {
   readonly dark = new MeshLambertMaterial({ flatShading: true });
   readonly accent = new MeshLambertMaterial({ flatShading: true });
   readonly warm = new MeshLambertMaterial({ flatShading: true });
+  /** Purdue's old gold, for the locomotive. The same in both themes. */
+  readonly gold = new MeshLambertMaterial({ flatShading: true, color: 0xceb888 });
   readonly rock = new MeshLambertMaterial({ flatShading: true });
   readonly edge = new LineBasicMaterial({ transparent: true, opacity: 0.75 });
   readonly track = new MeshLambertMaterial({ transparent: true, opacity: 0.35, depthWrite: false });
+  /** Beams and dust, seen through and unlit. */
+  readonly beam = new MeshBasicMaterial({ transparent: true, opacity: 0.45, depthWrite: false });
+  readonly dust = new MeshBasicMaterial({
+    transparent: true,
+    opacity: 0.4,
+    depthWrite: false,
+    side: DoubleSide,
+  });
 
   constructor(private readonly root: HTMLElement) {
     this.refresh();
@@ -46,6 +65,14 @@ export class Palette {
     const color = readTokens(this.root);
     const dark = color['--bg'].getHSL({ h: 0, s: 0, l: 0 }).l < 0.4;
     this.sky.copy(color['--bg']);
+    this.css = {
+      sky: color['--bg'].getStyle(),
+      line: color['--border-strong'].getStyle(),
+      ink: color['--ink'].getStyle(),
+      muted: color['--muted'].getStyle(),
+      accent: color['--accent'].getStyle(),
+      warm: color['--accent-warm'].getStyle(),
+    };
     this.contour.value.copy(color['--muted']);
     this.ground.color.copy(color[dark ? '--border-strong' : '--bg-subtle']);
     if (dark) this.ground.color.lerp(color['--bg'], 0.45);
@@ -58,6 +85,8 @@ export class Palette {
     if (!dark) this.rock.color.lerp(color['--bg'], 0.35);
     this.edge.color.copy(color[dark ? '--bg' : '--ink']);
     this.track.color.copy(color['--muted']);
+    this.beam.color.copy(color['--accent-warm']);
+    this.dust.color.copy(color['--muted']);
   }
 
   dispose(): void {
