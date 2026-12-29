@@ -56,13 +56,6 @@ const jsonLd = {
         }
         <span>{readingTime(essay.body)} min read</span>
       </p>
-    </header>
-
-    <div class="prose">
-      <slot />
-    </div>
-
-    <footer class="essay-foot">
       {
         alsoOn.length > 0 && (
           <p class="also-on">
@@ -73,6 +66,13 @@ const jsonLd = {
           </p>
         )
       }
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <footer class="essay-foot">
       <div class="share">
         <ExternalLink href={shareLinkedIn}>Share on LinkedIn</ExternalLink>
         <ExternalLink href={shareX}>Share on X</ExternalLink>
