@@ -6,7 +6,7 @@
 - id: nominal
   group: professional
   org: Nominal
-  link: https://www.nominal.io/
+  link: https://nominal.io/
   role: Mission Operations Engineer
   location: New York, NY
   start: 2025-09
@@ -20,7 +20,6 @@
   org: SpaceWERX
   link: https://spacewerx.us/
   role: Fellow
-  note: NobleReach Scholar
   location: El Segundo, CA
   start: 2025-05
   end: 2025-08
@@ -30,16 +29,24 @@
 
 - id: space-force
   group: professional
-  org: U.S. Space Force, Space Systems Command
+  org: Space Systems Command
   link: https://www.ssc.spaceforce.mil/
   role: Structures Engineer
-  note: NobleReach Scholar
   location: El Segundo, CA
   start: 2024-09
   end: 2025-08
   highlights:
     - Certified four National Security Space Launch Falcon 9 missions as primary reviewer for dynamics and actuation hardware readiness.
     - Resolved Falcon 9 engineering changes and flight anomalies by evaluating test and flight data against mission assurance standards.
+
+- id: noblereach
+  group: professional
+  org: NobleReach
+  link: https://noblereach.org/
+  role: Scholar
+  location: El Segundo, CA
+  start: 2024-09
+  end: 2025-08
 
 - id: nize-systems
   group: venture
