@@ -6,7 +6,6 @@ export const site = {
   employer: { name: 'Nominal', url: 'https://nominal.io/' },
   email: 'tarunprakash2468@gmail.com',
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
-  resumePdf: '/files/resume.pdf',
   ga4Id: 'G-TLERQZ6MN6',
   description:
     'Tarun Prakash is a Mission Operations Engineer at Nominal, a hardware intelligence platform. Previously a NobleReach Scholar with the U.S. Space Force and SpaceWERX.',
@@ -19,6 +18,11 @@ export const nav = [
   { label: 'Media', href: '/media/' },
   { label: 'Writing', href: '/writing/' },
 ] as const;
+
+/** Opens an email asking for the resume. The PDF itself is never published: this repository is public. */
+export const resumeRequest = `mailto:${site.email}?subject=${encodeURIComponent('Resume request')}&body=${encodeURIComponent(
+  "Hi Tarun,\r\n\r\nCould you send me your resume?\r\n\r\nName:\r\nCompany:\r\nReason:\r\n",
+)}`;
 
 /** Plain-text bio, used by the terminal's `about` command. Keep in step with About in src/pages/index.astro. */
 export const bio = [
