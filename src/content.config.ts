@@ -11,7 +11,7 @@ const writing = defineCollection({
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-    /** Other places the essay ran. Linked at the end of the essay. */
+    /** Other places the essay ran. Linked under the title. */
     alsoOn: z.array(z.object({ name: z.string(), link: z.url() })).default([]),
   }),
 });

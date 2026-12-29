@@ -511,6 +511,14 @@ html:not([data-js]) .js-only {
   gap: 0.25rem 1.5rem;
 }
 
+.also-on {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
 .essay-head {
   padding-block: clamp(2.5rem, 6vw, 4rem) 2.5rem;
 }
@@ -574,15 +582,6 @@ html:not([data-js]) .js-only {
 .essay-foot {
   margin-top: 3.5rem;
   border-top: 1px solid var(--border);
-}
-
-.also-on {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  margin: 0;
-  padding-top: 1.25rem;
-  font-size: 0.9375rem;
 }
 
 .share {
