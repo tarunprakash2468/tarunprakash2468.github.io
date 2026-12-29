@@ -28,4 +28,4 @@ export const bio = [
 ] as const;
 
 export const focus =
-  'My focus is aerospace, defense, and national security, and how the public and private sectors can work together to field new technology faster.';
+  "My focus is aerospace, defense, and national security, and how the public and private sectors can work together to field new technology faster. The government knows the mission, and private companies know how to build quickly, but promising technology too often stalls between the two. I've worked on both sides of that gap, and I want to spend my career helping to close it.";
