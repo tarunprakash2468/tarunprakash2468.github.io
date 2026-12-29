@@ -3,7 +3,7 @@ export const site = {
   url: 'https://tarunprakash2468.github.io',
   location: 'Brooklyn, NY',
   jobTitle: 'Mission Operations Engineer',
-  employer: { name: 'Nominal', url: 'https://www.nominal.io/' },
+  employer: { name: 'Nominal', url: 'https://nominal.io/' },
   email: 'tarunprakash2468@gmail.com',
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
   resumePdf: '/files/resume.pdf',
