@@ -20,10 +20,10 @@ export const nav = [
 
 /** Plain-text bio, used by the terminal's `about` command. Keep in step with About in src/pages/index.astro. */
 export const bio = [
-  "I'm a Mission Operations Engineer at Nominal, a hardware intelligence platform that connects hardware data, engineering context, and AI so teams can find problems and build better machines faster. I work on site with aerospace and defense customers to get Nominal running for their tests and live operations, and I train their engineers and operators to use it.",
-  'Before Nominal, I spent a year in the U.S. government as a NobleReach Scholar. I reviewed Falcon 9 hardware for national security launches at Space Systems Command and worked on startup investments at SpaceWERX.',
-  'I studied mechanical engineering at Purdue University and interned at SpaceX and Tesla. I also co-founded Nize Systems, an edtech company, in high school and helped run it through college.',
+  "I'm a Mission Operations Engineer at Nominal, the company behind the hardware intelligence platform that engineering teams use to test, manufacture, and operate mission-critical systems. I focus on aerospace and defense, where I own customer relationships from deployment and onboarding through long-term success, making sure each team gets real value from Nominal.",
+  "I've seen what it takes to bring new technology into the world as both a founder and an engineer. I co-founded Nize Systems, an edtech company, and studied mechanical engineering at Purdue. At SpaceX and Tesla, I learned how great engineers solve problems quickly, moving from design to build, test, and operation in ways that are faster, cheaper, and safer.",
+  'I then joined the U.S. government as a NobleReach Scholar, through a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. With the U.S. Space Force and its innovation arm, SpaceWERX, I helped certify Falcon 9 launch vehicles for national security missions and bring startup technology into government use.',
 ] as const;
 
 export const focus =
-  "I'm most interested in aerospace, defense, and national security, and in how startups and government can work together to get new technology into the field.";
+  'My focus is aerospace, defense, and national security, and how the public and private sectors can work together to field new technology faster.';
