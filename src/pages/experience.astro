@@ -2,7 +2,7 @@
 import ExperienceList from '../components/ExperienceList.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Icons from '../components/Icons.astro';
-import { site } from '../data/site';
+import { resumeRequest, site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getExperience, type Experience } from '../lib/content';
 
@@ -23,8 +23,8 @@ for (const entry of await getExperience()) {
       <h1><span class="screen-only">Experience</span><span class="print-only">{site.name}</span></h1>
       <p class="contact">
         <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>
-        <a class="download no-print" href={site.resumePdf} download="Tarun-Prakash-Resume.pdf">
-          <Icons name="download" /> Download resume (PDF)
+        <a class="request no-print" href={resumeRequest}>
+          <Icons name="mail" /> Request resume
         </a>
       </p>
     </header>
@@ -47,7 +47,7 @@ for (const entry of await getExperience()) {
     max-width: none;
   }
 
-  .download {
+  .request {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;

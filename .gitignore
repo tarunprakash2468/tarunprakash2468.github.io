@@ -10,3 +10,6 @@ node_modules/
 .env.*
 .vscode/
 .DS_Store
+
+# The resume is sent by email on request. This repository is public.
+public/files/
