@@ -468,26 +468,6 @@ html:not([data-js]) .js-only {
   color: var(--muted);
 }
 
-.entry-text {
-  max-width: var(--measure);
-  margin-top: 0.4rem;
-}
-
-.entry-list {
-  list-style: disc;
-  max-width: var(--measure);
-  margin-top: 0.75rem;
-  padding-left: 1.1rem;
-}
-
-.entry-list li + li {
-  margin-top: 0.4rem;
-}
-
-.entry-list li::marker {
-  color: var(--border-strong);
-}
-
 /* ---------- Interior pages ---------- */
 
 .page-head {
