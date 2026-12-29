@@ -79,7 +79,11 @@ const games: Record<GameId, GameSlot> = {
     description: 'Drive a rover through my career',
     load: () => import('./games/rover'),
   },
-  invaders: { title: 'Invaders', description: 'Arcade game, coming in Phase 2' },
+  invaders: {
+    title: 'Invaders',
+    description: 'Play an arcade game',
+    load: () => import('./games/invaders'),
+  },
 };
 
 /* ---------- Terminal ---------- */
