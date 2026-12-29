@@ -21,7 +21,7 @@ interface Props {
 
 const {
   title,
-  description = site.description,
+  description,
   type = 'website',
   published,
   modified,
@@ -31,7 +31,7 @@ const {
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.jobTitle}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL('/og-card.jpg', Astro.site).href;
+const image = new URL('/share-card.jpg', Astro.site).href;
 ---
 
 <!doctype html>
@@ -51,7 +51,7 @@ const image = new URL('/og-card.jpg', Astro.site).href;
     </script>
 
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? site.description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
@@ -66,12 +66,12 @@ const image = new URL('/og-card.jpg', Astro.site).href;
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title ?? site.name} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={description ?? site.shareDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}, ${site.jobTitle} at ${site.employer.name}`} />
+    <meta property="og:image:alt" content={`Portrait of ${site.name}`} />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
