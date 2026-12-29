@@ -21,8 +21,9 @@ export const nav = [
 /** Plain-text bio, used by the terminal's `about` command. Keep in step with About in src/pages/index.astro. */
 export const bio = [
   "I'm a Mission Operations Engineer at Nominal, the company behind the hardware intelligence platform that engineering teams use to test, manufacture, and operate mission-critical systems. I focus on aerospace and defense, where I own customer relationships from deployment and onboarding through long-term success, making sure each team gets real value from Nominal.",
-  "I've seen what it takes to bring new technology into the world as both a founder and an engineer. I co-founded Nize Systems, an edtech company, and studied mechanical engineering at Purdue. At SpaceX and Tesla, I learned how great engineers solve problems quickly, moving from design to build, test, and operation in ways that are faster, cheaper, and safer.",
-  'I then joined the U.S. government as a NobleReach Scholar, through a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. With the U.S. Space Force and its innovation arm, SpaceWERX, I helped certify Falcon 9 launch vehicles for national security missions and bring startup technology into government use.',
+  "I've seen what it takes to bring new technology into the world as both a founder and an engineer. I co-founded Nize Systems, an edtech company, where I learned how to build a company and take a product from zero to one.",
+  'While building, I was also studying mechanical engineering at Purdue University, which led me to internships at SpaceX and Tesla. There, I saw how great engineers solve problems quickly, and learned how to make each step from design to build, test, and operation faster, cheaper, and safer.',
+  "I then joined the U.S. government as a NobleReach Scholar, through a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. The fellowship gave me two views of how that happens. At the U.S. Space Force's Space Systems Command, I helped certify Falcon 9 launch vehicles for national security missions. At SpaceWERX, the Space Force's innovation arm, I helped startups bring their technology into government use.",
 ] as const;
 
 export const focus =
