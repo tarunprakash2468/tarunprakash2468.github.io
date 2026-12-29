@@ -75,14 +75,13 @@ async function loadStops(signal: AbortSignal): Promise<RoverStop[]> {
 
 /** The notes for one stop. */
 function describe({ entries }: RoverStop): HTMLElement[] {
-  return entries.map(({ org, role, dates, location, note, highlight }) => {
+  return entries.map(({ org, role, dates, location, note }) => {
     const section = html('section');
     section.append(html('h3', '', org), html('p', '', role));
     const facts = html('p', 'rover-facts');
     facts.append(html('span', 'nowrap', `${dates} ·`), ' ', html('span', 'nowrap', location));
     section.append(facts);
     if (note) section.append(html('p', 'rover-facts', note));
-    if (highlight) section.append(html('p', 'rover-highlight', highlight));
     return section;
   });
 }
@@ -376,7 +375,7 @@ function start(ctx: GameContext, data: RoverStop[], signal: AbortSignal): () => 
       const done = html('section');
       const more = html('a', '', 'Experience page');
       more.href = '/experience/';
-      const text = html('p', '', `That was all ${stops.length} stops. The details are on the `);
+      const text = html('p', '', `That was all ${stops.length} stops. The full list is on the `);
       text.append(more, '.');
       done.append(text);
       panel.append(done);

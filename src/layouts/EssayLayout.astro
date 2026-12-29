@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { essay, older, newer } = Astro.props;
-const { title, subtitle, date, updatedDate } = essay.data;
+const { title, subtitle, date, updatedDate, alsoOn } = essay.data;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const shareX = `https://x.com/intent/post?${new URLSearchParams({ text: title, url })}`;
@@ -27,7 +27,7 @@ const jsonLd = {
   dateModified: isoDate(updatedDate ?? date),
   author,
   publisher: author,
-  image: new URL('/og-card.jpg', Astro.site).href,
+  image: new URL('/share-card.jpg', Astro.site).href,
   mainEntityOfPage: url,
 };
 ---
@@ -56,6 +56,16 @@ const jsonLd = {
         }
         <span>{readingTime(essay.body)} min read</span>
       </p>
+      {
+        alsoOn.length > 0 && (
+          <p class="also-on">
+            <span>Also published on</span>
+            {alsoOn.map(({ name, link }) => (
+              <ExternalLink href={link}>{name}</ExternalLink>
+            ))}
+          </p>
+        )
+      }
     </header>
 
     <div class="prose">

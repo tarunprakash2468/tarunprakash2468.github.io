@@ -24,7 +24,6 @@ export const GET: APIRoute = async () => {
           dates: formatRange(data.start, data.end),
           location: data.location,
           note: data.note,
-          highlight: data.highlights[0],
         };
       }),
     }))

@@ -3,7 +3,6 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type Essay = CollectionEntry<'writing'>;
 export type MediaItem = CollectionEntry<'media'>;
 export type Experience = CollectionEntry<'experience'>;
-export type ExperienceGroup = Experience['data']['group'];
 
 /** Newest first. Drafts show up in local dev only, marked in the title, never in a production build. */
 export async function getEssays(): Promise<Essay[]> {
@@ -21,18 +20,20 @@ export async function getMedia() {
   return media.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
-/** Newest first within the requested group. */
-export async function getExperience(group: ExperienceGroup): Promise<Experience[]> {
-  const entries = await getCollection('experience', ({ data }) => data.group === group);
-  const key = ({ data }: Experience) => data.start ?? data.end ?? '';
+/** Most recently ended first. A current role counts as today. */
+export async function getExperience(): Promise<Experience[]> {
+  const entries = await getCollection('experience');
+  const key = ({ data }: Experience) => `${data.end ?? '9999-12'} ${data.start ?? ''}`;
   return entries.sort((a, b) => key(b).localeCompare(key(a)));
 }
 
-/** Every role except education, most recently held first. A current role counts as today. */
+/** Every role except education. */
 export async function getRoles(): Promise<Experience[]> {
-  const entries = await getCollection('experience', ({ data }) => data.group !== 'education');
-  const key = ({ data }: Experience) => `${data.end ?? '9999-12'} ${data.start ?? ''}`;
-  return entries.sort((a, b) => key(b).localeCompare(key(a)));
+  return (await getExperience()).filter(({ data }) => data.group !== 'education');
+}
+
+export async function getEducation(): Promise<Experience[]> {
+  return (await getExperience()).filter(({ data }) => data.group === 'education');
 }
 
 /** When a role ended, or now for a current one. */

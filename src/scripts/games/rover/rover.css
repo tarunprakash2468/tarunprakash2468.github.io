@@ -177,11 +177,6 @@
   font-size: 0.75rem;
 }
 
-.rover-panel .rover-highlight {
-  margin-top: 0.4rem;
-  font: 400 0.875rem/1.45 var(--sans);
-}
-
 /* A narrow game puts the notes above the rover instead of beside it. */
 .rover[data-narrow] .rover-panel {
   top: 3rem;

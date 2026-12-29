@@ -10,6 +10,8 @@ export const site = {
   ga4Id: 'G-TLERQZ6MN6',
   description:
     'Tarun Prakash is a Mission Operations Engineer at Nominal, a hardware intelligence platform. Previously a NobleReach Scholar with the U.S. Space Force and SpaceWERX.',
+  /** Shown in link previews of the home page, which leave out the job title. */
+  shareDescription: 'The personal website of Tarun Prakash.',
 } as const;
 
 export const nav = [
@@ -20,10 +22,11 @@ export const nav = [
 
 /** Plain-text bio, used by the terminal's `about` command. Keep in step with About in src/pages/index.astro. */
 export const bio = [
-  "I'm a Mission Operations Engineer at Nominal, a hardware intelligence platform that connects hardware data, engineering context, and AI so teams can find problems and build better machines faster. I work on site with aerospace and defense customers to get Nominal running for their tests and live operations, and I train their engineers and operators to use it.",
-  'Before Nominal, I spent a year in the U.S. government as a NobleReach Scholar. I reviewed Falcon 9 hardware for national security launches at Space Systems Command and worked on startup investments at SpaceWERX.',
-  'I studied mechanical engineering at Purdue University and interned at SpaceX and Tesla. I also co-founded Nize Systems, an edtech company, in high school and helped run it through college.',
+  "I'm a Mission Operations Engineer at Nominal, the company behind the hardware intelligence platform that engineering teams use to test, manufacture, and operate mission-critical systems. I focus on aerospace and defense, where I own customer relationships from deployment and onboarding through long-term success, making sure each team gets real value from Nominal.",
+  "I've seen what it takes to bring new technology into the world as both a founder and an engineer. I co-founded Nize Systems, an edtech company, where I learned how to build a company and take a product from zero to one.",
+  'While building, I was also studying mechanical engineering at Purdue University, which led me to internships at SpaceX and Tesla. There, I saw how great engineers solve problems quickly, and learned how to make each step from design to build, test, and operation faster, cheaper, and safer.',
+  "I then joined the U.S. government as a NobleReach Scholar, through a one-year fellowship that places early-career professionals in federal agencies to work on emerging technology. The fellowship gave me two views of how that happens. At the U.S. Space Force's Space Systems Command, I helped certify Falcon 9 launch vehicles for national security missions. At SpaceWERX, the Space Force's innovation arm, I helped startups bring their technology into government use.",
 ] as const;
 
 export const focus =
-  "I'm most interested in aerospace, defense, and national security, and in how startups and government can work together to get new technology into the field.";
+  'My focus is aerospace, defense, and national security, and how the public and private sectors can work together to field new technology faster.';

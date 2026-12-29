@@ -1,10 +1,12 @@
 # Single source for the home page, /experience/ and the terminal's `career` command.
-# Within each group, entries are sorted by date, newest first.
+# Entries are sorted by end date, newest first. /experience/ groups them by the year they ended.
+# `highlights` are not shown on the site. Kept in case they come back.
 # Everything here is public. Keep private details out of this file.
 
 - id: nominal
   group: professional
   org: Nominal
+  link: https://www.nominal.io/
   role: Mission Operations Engineer
   location: New York, NY
   start: 2025-09
@@ -16,6 +18,7 @@
 - id: spacewerx
   group: professional
   org: SpaceWERX
+  link: https://spacewerx.us/
   role: Fellow
   note: NobleReach Scholar
   location: El Segundo, CA
@@ -28,6 +31,7 @@
 - id: space-force
   group: professional
   org: U.S. Space Force, Space Systems Command
+  link: https://www.ssc.spaceforce.mil/
   role: Structures Engineer
   note: NobleReach Scholar
   location: El Segundo, CA
@@ -51,6 +55,7 @@
 - id: spacex
   group: earlier
   org: SpaceX
+  link: https://www.spacex.com/
   role: Propulsion Engineering Intern
   location: Hawthorne, CA
   start: 2023-05
@@ -61,6 +66,7 @@
 - id: tesla
   group: earlier
   org: Tesla
+  link: https://www.tesla.com/
   role: Mechanical Design Engineering Intern
   location: Palo Alto, CA
   start: 2022-05
@@ -71,6 +77,7 @@
 - id: zucrow
   group: earlier
   org: Maurice J. Zucrow Laboratories
+  link: https://engineering.purdue.edu/Zucrow
   role: Propulsion Test Engineer
   location: West Lafayette, IN
   start: 2021-05
@@ -81,6 +88,7 @@
 - id: purdue
   group: education
   org: Purdue University
+  link: https://www.purdue.edu/
   role: B.S. Mechanical Engineering
   note: Minor in Organizational Leadership; Certificate in Entrepreneurship and Innovation
   location: West Lafayette, IN

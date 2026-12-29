@@ -17,7 +17,7 @@ npm run preview   # serve dist/ locally
 
 | To change | Edit |
 | --- | --- |
-| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap; local dev shows it with `[DRAFT]` in front of the title. |
+| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap; local dev shows it with `[DRAFT]` in front of the title. `alsoOn` lists other places it ran, linked under the title. |
 | Press, video, recognition | `src/content/media/media.yaml`. |
 | Roles and education | `src/data/experience.yaml`. Feeds the home page, `/experience/`, and the terminal. |
 | Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`; keep the two in step. |
@@ -29,7 +29,7 @@ The home page shows the newest four items from the last four years in Experience
 
 ## Terminal
 
-The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on first open only. To add one of the queued games, write `src/scripts/games/<name>.ts` with a default export that matches `GameModule` in `types.ts`, then add its `load` function to the `games` registry in `src/scripts/terminal.ts`.
+The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on first open only. `rocket` is a launch-to-orbit game: `games/rocket.ts` draws it, and `games/rocket-flight.ts` holds the vehicle numbers and flight model. `rover` drives between career stops: `src/data/rover.ts` sets their order, and the facts come from `experience.yaml`. To add one of the queued games, write `src/scripts/games/<name>.ts` with a default export that matches `GameModule` in `types.ts`, then add its `load` function to the `games` registry in `src/scripts/terminal.ts`.
 
 ## Deploys
 

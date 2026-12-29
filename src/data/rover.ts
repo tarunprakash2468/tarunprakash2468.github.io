@@ -8,7 +8,6 @@ export interface RoverStop {
     dates: string;
     location: string;
     note?: string;
-    highlight?: string;
   }[];
 }
 
