@@ -38,12 +38,15 @@ const experience = defineCollection({
     id: z.string(),
     group: z.enum(['professional', 'venture', 'earlier', 'education']),
     org: z.string(),
+    /** The organization's website. Leave out if it has none. */
+    link: z.url().optional(),
     role: z.string(),
     note: z.string().optional(),
     location: z.string(),
     start: yearMonth.optional(),
     /** Leave out for a current role. */
     end: yearMonth.optional(),
+    /** Not shown on the site. Kept in case they come back. */
     highlights: z.array(z.string()).default([]),
   }),
 });

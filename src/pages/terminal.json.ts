@@ -1,13 +1,13 @@
 import type { APIRoute } from 'astro';
 import { bio, focus } from '../data/site';
 import type { TerminalData } from '../data/terminal';
-import { essayPath, getEssays, getExperience, getMedia, getRoles } from '../lib/content';
+import { essayPath, getEducation, getEssays, getMedia, getRoles } from '../lib/content';
 import { formatMonth, formatRange } from '../lib/dates';
 
 export const GET: APIRoute = async () => {
   const career = [
     { heading: 'Work', entries: await getRoles() },
-    { heading: 'Education', entries: await getExperience('education') },
+    { heading: 'Education', entries: await getEducation() },
   ].map(({ heading, entries }) => ({
     heading,
     entries: entries.map(({ data }) => ({
