@@ -21,7 +21,7 @@ npm run preview   # serve dist/ locally
 | Press, video, recognition | `src/content/media/media.yaml`. |
 | Roles and education | `src/data/experience.yaml`. Feeds the home page, `/experience/`, and the terminal. |
 | Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`; keep the two in step. |
-| Resume PDF | Replace `public/files/resume.pdf`. |
+| Resume request email | `resumeRequest` in `src/data/site.ts`. Keep the PDF out of this repository, which is public; `.gitignore` skips `public/files/`. |
 | Colors, type, layout | `src/styles/global.css` |
 | Portrait | `src/assets/profile.png`. The untouched original is in `archive/` and is never published. |
 
