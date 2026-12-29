@@ -6,14 +6,6 @@
   excerpt: Coverage of my conversation with Arun Gupta at Purdue about public service and my year with the Space Force.
   link: https://blogs.lib.purdue.edu/news/2026/10/01/arun-guptas-the-mission-generation-connects-purpose-learning-and-public-service/
 
-- id: 2026-01-nominal-new-grad-stories
-  title: "Nominal Careers: New Grad Stories - Tarun Prakash"
-  venue: Nominal
-  category: Feature
-  date: 2026-01-29
-  excerpt: Why I joined Nominal, and what working there has been like.
-  link: https://nominalinc.substack.com/p/nomineer-spotlight-tarun-prakash
-
 - id: 2025-08-afwerx-fed-supernova
   title: AFWERX connects with industry during office hours at Fed Supernova 2025
   venue: DVIDS
@@ -53,6 +45,22 @@
   date: 2022-06-17
   excerpt: A look at Nize Systems and its attendance tracking technology.
   link: https://www.pleasantonweekly.com/news/2022/06/17/tri-valley-innovation-counting-whos-here-with-ease-and-accuracy/
+
+- id: 2022-05-dreammakers-risktakers
+  title: 2022 Dreammakers and Risktakers
+  venue: Innovation Tri-Valley
+  category: Recognition
+  date: 2022-05-05
+  excerpt: Honored with my Foothill High School team for Nize, the automated attendance system we built for our school.
+  link: https://innovationtrivalley.org/event/2022-dreammakers-and-risktakers/
+
+- id: 2022-03-purdue-stories-profile
+  title: Collaborative sophomore excels in undergraduate research at Zucrow Labs, lands Tesla internship
+  venue: Purdue Stories
+  category: Feature
+  date: 2022-03-22
+  excerpt: A profile covering my research at Zucrow Labs, my Tesla internship, and Nize.
+  link: https://stories.purdue.edu/collaborative-sophomore-excels-in-undergraduate-research-at-zucrow-labs-lands-tesla-internship/
 
 - id: 2020-07-podcast-nize-systems
   title: Tracking COVID-19 with Nize Systems

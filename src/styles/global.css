@@ -576,6 +576,15 @@ html:not([data-js]) .js-only {
   border-top: 1px solid var(--border);
 }
 
+.also-on {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
 .share {
   display: flex;
   flex-wrap: wrap;
