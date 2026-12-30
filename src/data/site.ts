@@ -1,6 +1,6 @@
 export const site = {
   name: 'Tarun Prakash',
-  url: 'https://tarunprakash2468.github.io',
+  url: 'https://tarunprakash.me',
   location: 'Brooklyn, NY',
   employer: { name: 'Nominal', url: 'https://nominal.io/' },
   email: 'tarunprakash2468@gmail.com',

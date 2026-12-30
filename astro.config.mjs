@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://tarunprakash2468.github.io',
+  site: 'https://tarunprakash.me',
   output: 'static',
   trailingSlash: 'always',
   // Keep spaces between inline elements. Astro 7's default strips them at line breaks.
