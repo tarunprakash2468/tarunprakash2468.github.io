@@ -1,0 +1,178 @@
+/* Inlined into the game by rover.ts, so none of this ships with the page. */
+.rover {
+  display: grid;
+  gap: 0.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The view shows focus, so a heavy ring does not surround the whole game. */
+.rover:focus-visible {
+  outline-color: transparent;
+}
+
+.rover:focus-visible .rover-view {
+  border-color: var(--accent);
+}
+
+.rover-hud {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 2rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rover-hud button {
+  min-height: 2rem;
+  margin-left: auto;
+}
+
+.rover-battery {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rover-battery span {
+  width: clamp(3rem, 14vw, 6rem);
+  height: 0.5rem;
+  border: 1px solid var(--border-strong);
+}
+
+.rover-battery span::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--charge, 1));
+  transform-origin: left;
+}
+
+.rover-battery[data-low] span::before {
+  background: var(--accent-warm);
+}
+
+.rover-view {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.rover-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+.rover-radar {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: 5.5rem;
+  height: 5.5rem;
+  pointer-events: none;
+}
+
+.rover-toast {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  padding: 0.1rem 0.75rem;
+  border-bottom: 1px solid var(--accent-warm);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--ink);
+  font: 400 1.25rem/1.5 var(--serif);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.rover-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(25rem, 100% - 1rem);
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  transform: translate(-50%, -50%);
+}
+
+.rover-title {
+  color: var(--ink);
+  font: 400 1.5rem/1.2 var(--serif);
+}
+
+.rover-panel button,
+.rover-boost {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+
+.rover-panel button:hover,
+.rover-boost[data-held] {
+  border-color: var(--accent);
+}
+
+.rover-boost {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: none;
+  width: 5rem;
+  height: 5rem;
+  padding: 0;
+  border-radius: 50%;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+
+@media (any-pointer: coarse) {
+  .rover-boost {
+    display: block;
+  }
+}
+
+.rover-stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6rem;
+  height: 6rem;
+  margin: -3rem;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rover-stick::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1.1rem);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+
+.rover [hidden] {
+  display: none;
+}
