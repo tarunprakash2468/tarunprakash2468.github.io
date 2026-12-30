@@ -32,7 +32,7 @@ function link(text: string, url: string): HTMLAnchorElement {
   if (a.origin !== location.origin) {
     a.target = '_blank';
     a.rel = 'noopener';
-    const arrow = el('span', '', '\u00a0↗');
+    const arrow = el('span', 'arrow', '\u00a0↗\ufe0e');
     arrow.setAttribute('aria-hidden', 'true');
     a.append(arrow, el('span', 'visually-hidden', ' (opens in a new tab)'));
   }
