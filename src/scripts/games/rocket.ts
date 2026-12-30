@@ -23,7 +23,7 @@ const TAU = Math.PI * 2;
 const BEST_KEY = 'rocket-best';
 
 const css = `
-.rocket { display: grid; gap: 0.5rem; }
+.rocket { position: relative; display: grid; gap: 0.5rem; }
 .rocket:focus { outline: 2px solid transparent; }
 .rocket:focus .rocket-view { border-color: var(--accent); }
 .rocket-status { min-height: 2.6em; font-size: 0.8125rem; line-height: 1.3; }
@@ -49,6 +49,29 @@ const css = `
 .rocket-controls small { display: block; color: var(--muted); font-size: 0.6875rem; }
 .rocket-controls .rocket-main { flex: 3 1 6rem; }
 .rocket-controls [aria-disabled='true'] { border-color: var(--border); color: var(--muted); }
+/* On the same line as the terminal's Exit game button, which follows the game. */
+.rocket-pause { position: absolute; top: 100%; right: 0; padding: 0.6rem 0 0.6rem 1.5rem; }
+.rocket-pause[hidden] { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .rocket-main small { display: none; }
+}
+/* Short touch screens, such as a phone on its side, put the controls beside the view. */
+@media (any-pointer: coarse) and (max-height: 500px) {
+  .rocket {
+    grid-template:
+      'status status status status' auto
+      'up view less more' 1fr
+      'over view main main' 1fr / 4rem minmax(0, 1fr) 3rem 3rem;
+  }
+  .rocket-status { grid-area: status; }
+  .rocket-view { grid-area: view; }
+  .rocket-controls { display: contents; }
+  .rocket-controls [data-hold='up'] { grid-area: up; }
+  .rocket-controls [data-hold='over'] { grid-area: over; }
+  .rocket-controls [data-hold='more'] { grid-area: more; }
+  .rocket-controls [data-hold='less'] { grid-area: less; }
+  .rocket-controls .rocket-main { grid-area: main; }
+}
 `;
 
 type Hold = 'up' | 'over' | 'less' | 'more';
@@ -193,6 +216,7 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
 
   function addHold(hold: Hold, symbol: string, caption: string, label: string): void {
     const button = addButton(symbol, caption, label);
+    button.dataset.hold = hold;
     const release = () => held.delete(hold);
     button.addEventListener('pointerdown', (event) => {
       if (event.button !== 0) return;
@@ -217,6 +241,13 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
   const mainLabel = main.firstChild as Text;
   addHold('less', '↓', 'power', 'Throttle down');
   addHold('more', '↑', 'power', 'Throttle up');
+
+  const pauseButton = document.createElement('button');
+  pauseButton.type = 'button';
+  pauseButton.className = 'text-button rocket-pause';
+  pauseButton.textContent = 'Pause';
+  pauseButton.hidden = true;
+  container.append(pauseButton);
 
   function pause(): void {
     held.clear();
@@ -244,6 +275,12 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
 
   main.addEventListener('pointerdown', (event) => event.preventDefault());
   main.addEventListener('click', act);
+  pauseButton.addEventListener('pointerdown', (event) => event.preventDefault());
+  pauseButton.addEventListener('click', () => {
+    pause();
+    // The button hides while paused, so hand its focus back to the game.
+    container.focus();
+  });
 
   document.addEventListener(
     'keydown',
@@ -425,8 +462,9 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     if (ground > h + 90) return;
     const shift = x - now.downrange * 1.2;
     g.fillStyle = colors['bg-subtle'];
-    g.fillRect(0, ground, w, Math.max(0, h - ground));
-    segment(0, ground, w, ground, colors['border-strong']);
+    // Wider than the view, which may be zoomed out.
+    g.fillRect(-w, ground, w * 3, h * 2);
+    segment(-w, ground, w * 2, ground, colors['border-strong']);
     g.strokeStyle = colors['border-strong'];
     g.strokeRect(shift - 26, ground - 84, 8, 84);
     for (let y = 12; y < 84; y += 12) {
@@ -558,9 +596,12 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     g.restore();
   }
 
-  function drawInstruments(w: number): void {
+  function drawInstruments(w: number, h: number): void {
     if (!g) return;
     const pad = 10;
+    // A short view puts each value beside its label instead of below it.
+    const short = h < 120;
+    const row = short ? Math.min(24, (h - 26) / 3) : Math.min(34, (h - 38) / 3);
     const readings: [string, string][] = [
       ['Altitude', `${(Math.max(0, now.altitude) / 1000).toFixed(now.altitude < 1e5 ? 1 : 0)} km`],
       ['Speed', `${Math.round(now.speed).toLocaleString('en-US')} m/s`],
@@ -569,11 +610,13 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     ];
     g.textAlign = 'left';
     readings.forEach(([label, value], i) => {
-      text(label, pad, 18 + i * 34, colors.muted);
-      text(value, pad, 32 + i * 34, colors.ink, 12);
+      text(label, pad, 18 + i * row, colors.muted);
+      if (short) text(value, pad + 62, 18 + i * row, colors.ink);
+      else text(value, pad, 32 + i * row, colors.ink, 12);
     });
 
     const size = 88;
+    const drop = short ? 4 : 7;
     const left = w - pad - size;
     const load = Math.max(now.q / Q_LIMIT, now.sideLoad);
     const gauges: [string, string, number, string][] = [
@@ -588,15 +631,15 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
       ['Pitch', `${Math.round(flight.pitch * DEGREES)}°`, -1, ''],
     ];
     gauges.forEach(([label, value, share, color], i) => {
-      const y = 18 + i * 34;
+      const y = 18 + i * row;
       g.textAlign = 'left';
       text(label, left, y, colors.muted);
       g.textAlign = 'right';
       text(value, w - pad, y, colors.ink);
       if (share < 0) return;
-      segment(left, y + 8.5, w - pad, y + 8.5, colors['border-strong']);
+      segment(left, y + drop + 1.5, w - pad, y + drop + 1.5, colors['border-strong']);
       g.fillStyle = color;
-      g.fillRect(left, y + 7, size * Math.min(1, share), 3);
+      g.fillRect(left, y + drop, size * Math.min(1, share), 3);
     });
     g.textAlign = 'left';
   }
@@ -722,9 +765,15 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     g.rect(0, 0, width, scene);
     g.clip();
     drawSky(width, scene);
+    const zoom = Math.min(1, scene / 125);
+    g.save();
+    g.translate(x, y);
+    g.scale(zoom, zoom);
+    g.translate(-x, -y);
     drawPad(x, y + 48, width, scene);
     drawRocket(x, y);
-    drawInstruments(width);
+    g.restore();
+    drawInstruments(width, scene);
     g.restore();
     drawPath(scene, width, strip);
   }
@@ -737,7 +786,7 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     const around = status.offsetHeight + controls.offsetHeight + below + 58;
     const room = (scroller?.clientHeight ?? 480) - around;
     width = canvas.clientWidth;
-    height = Math.round(Math.min(420, Math.max(196, room)));
+    height = Math.round(Math.min(420, Math.max(104, room)));
     ratio = Math.min(3, devicePixelRatio || 1);
     canvas.style.height = `${height}px`;
     canvas.width = Math.round(width * ratio);
@@ -762,6 +811,7 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
       : flight.stage === 0 ? 'Stage'
       : 'Stage 2';
     const disabled = phase === 'flight' && !canStage(flight);
+    pauseButton.hidden = phase !== 'flight';
     if (shown === label + disabled) return;
     shown = label + disabled;
     mainLabel.data = label;
