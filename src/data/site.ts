@@ -7,10 +7,8 @@ export const site = {
   email: 'tarunprakash2468@gmail.com',
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
   ga4Id: 'G-TLERQZ6MN6',
-  description:
-    'Tarun Prakash is a Mission Operations Engineer at Nominal, a hardware intelligence platform. Previously a NobleReach Scholar with the U.S. Space Force and SpaceWERX.',
-  /** Shown in link previews of the home page, which leave out the job title. */
-  shareDescription: 'The personal website of Tarun Prakash.',
+  /** Home page description for search engines and link previews. Leaves out the job title on purpose. */
+  description: 'The personal website of Tarun Prakash.',
 } as const;
 
 export const nav = [
