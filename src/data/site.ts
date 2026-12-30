@@ -7,7 +7,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
   ga4Id: 'G-TLERQZ6MN6',
   /** Home page description for search engines and link previews. Leaves out the job title on purpose. */
-  description: 'The personal website of Tarun Prakash.',
+  description: 'I work on getting new technology into the field faster, across aerospace, defense, and national security.',
 } as const;
 
 export const nav = [
