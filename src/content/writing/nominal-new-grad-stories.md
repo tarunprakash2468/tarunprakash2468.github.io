@@ -1,6 +1,6 @@
 ---
-title: 'Nominal Careers: New Grad Stories'
-subtitle: 'Firsthand perspectives from engineers growing fast and owning real impact at Nominal'
+title: 'From Building Hardware to Delivering Hardware Intelligence'
+subtitle: 'Why I joined Nominal'
 date: 2026-01-29
 tags: [Startups, Hardware testing]
 alsoOn:
