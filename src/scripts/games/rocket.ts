@@ -59,13 +59,9 @@ const css = `
 @media (any-pointer: coarse) and (max-height: 500px) {
   .rocket {
     grid-template:
-      'status status status' auto
-      'up view more' 1fr
-      'up view more' 1fr
-      'up view less' 1fr
-      'over view less' 1fr
-      'over view main' 1fr
-      'over view main' 1fr / 4rem minmax(0, 1fr) 5.5rem;
+      'status status status status' auto
+      'up view less more' 1fr
+      'over view main main' 1fr / 4rem minmax(0, 1fr) 3rem 3rem;
   }
   .rocket-status { grid-area: status; }
   .rocket-view { grid-area: view; }
@@ -466,8 +462,9 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     if (ground > h + 90) return;
     const shift = x - now.downrange * 1.2;
     g.fillStyle = colors['bg-subtle'];
-    g.fillRect(0, ground, w, Math.max(0, h - ground));
-    segment(0, ground, w, ground, colors['border-strong']);
+    // Wider than the view, which may be zoomed out.
+    g.fillRect(-w, ground, w * 3, h * 2);
+    segment(-w, ground, w * 2, ground, colors['border-strong']);
     g.strokeStyle = colors['border-strong'];
     g.strokeRect(shift - 26, ground - 84, 8, 84);
     for (let y = 12; y < 84; y += 12) {
@@ -602,7 +599,9 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
   function drawInstruments(w: number, h: number): void {
     if (!g) return;
     const pad = 10;
-    const row = Math.min(34, (h - 38) / 3);
+    // A short view puts each value beside its label instead of below it.
+    const short = h < 120;
+    const row = short ? Math.min(24, (h - 26) / 3) : Math.min(34, (h - 38) / 3);
     const readings: [string, string][] = [
       ['Altitude', `${(Math.max(0, now.altitude) / 1000).toFixed(now.altitude < 1e5 ? 1 : 0)} km`],
       ['Speed', `${Math.round(now.speed).toLocaleString('en-US')} m/s`],
@@ -612,10 +611,12 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     g.textAlign = 'left';
     readings.forEach(([label, value], i) => {
       text(label, pad, 18 + i * row, colors.muted);
-      text(value, pad, 32 + i * row, colors.ink, 12);
+      if (short) text(value, pad + 62, 18 + i * row, colors.ink);
+      else text(value, pad, 32 + i * row, colors.ink, 12);
     });
 
     const size = 88;
+    const drop = short ? 4 : 7;
     const left = w - pad - size;
     const load = Math.max(now.q / Q_LIMIT, now.sideLoad);
     const gauges: [string, string, number, string][] = [
@@ -636,9 +637,9 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
       g.textAlign = 'right';
       text(value, w - pad, y, colors.ink);
       if (share < 0) return;
-      segment(left, y + 8.5, w - pad, y + 8.5, colors['border-strong']);
+      segment(left, y + drop + 1.5, w - pad, y + drop + 1.5, colors['border-strong']);
       g.fillStyle = color;
-      g.fillRect(left, y + 7, size * Math.min(1, share), 3);
+      g.fillRect(left, y + drop, size * Math.min(1, share), 3);
     });
     g.textAlign = 'left';
   }
@@ -764,8 +765,14 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     g.rect(0, 0, width, scene);
     g.clip();
     drawSky(width, scene);
+    const zoom = Math.min(1, scene / 125);
+    g.save();
+    g.translate(x, y);
+    g.scale(zoom, zoom);
+    g.translate(-x, -y);
     drawPad(x, y + 48, width, scene);
     drawRocket(x, y);
+    g.restore();
     drawInstruments(width, scene);
     g.restore();
     drawPath(scene, width, strip);
@@ -779,7 +786,7 @@ function start({ container, reducedMotion, getTheme }: GameContext): () => void 
     const around = status.offsetHeight + controls.offsetHeight + below + 58;
     const room = (scroller?.clientHeight ?? 480) - around;
     width = canvas.clientWidth;
-    height = Math.round(Math.min(420, Math.max(150, room)));
+    height = Math.round(Math.min(420, Math.max(104, room)));
     ratio = Math.min(3, devicePixelRatio || 1);
     canvas.style.height = `${height}px`;
     canvas.width = Math.round(width * ratio);
