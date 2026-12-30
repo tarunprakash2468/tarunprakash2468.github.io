@@ -3,7 +3,7 @@ export const site = {
   url: 'https://tarunprakash.me',
   location: 'Brooklyn, NY',
   employer: { name: 'Nominal', url: 'https://nominal.io/' },
-  email: 'tarunprakash2468@gmail.com',
+  email: 'hello@tarunprakash.me',
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
   ga4Id: 'G-TLERQZ6MN6',
   /** Home page description for search engines and link previews. Leaves out the job title on purpose. */
