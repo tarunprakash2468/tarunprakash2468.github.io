@@ -81,18 +81,47 @@ if (dialog) {
     open();
   });
 
-  // Safari has no closedby yet. Close only when the press starts and ends outside.
-  if (!('closedBy' in HTMLDialogElement.prototype)) {
-    const outside = ({ clientX: x, clientY: y }: MouseEvent) => {
-      const box = dialog.getBoundingClientRect();
-      return x < box.left || x > box.right || y < box.top || y > box.bottom;
-    };
-    let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (event) => (pressedOutside = outside(event)));
-    // Wait for click, not pointerup, or a tap also activates the link underneath.
-    dialog.addEventListener('click', (event) => {
-      if (pressedOutside && event.target === dialog && outside(event)) dialog.close();
+  // A press outside closes the terminal. This doesn't use closedby="any", because Safari only
+  // supports it from 27.3. Close only when the press starts and ends outside.
+  const outside = ({ clientX: x, clientY: y }: MouseEvent | Touch) => {
+    const box = dialog.getBoundingClientRect();
+    return x < box.left || x > box.right || y < box.top || y > box.bottom;
+  };
+  let pressedOutside = false;
+  const listen = { capture: true };
+  // Listen on the document, in case a touch on the backdrop is not sent to the dialog.
+  document.addEventListener(
+    'pointerdown',
+    (event) => {
+      pressedOutside = dialog.open && event.isPrimary && event.button === 0 && outside(event);
+    },
+    listen,
+  );
+  document.addEventListener(
+    'pointerup',
+    (event) => {
+      pressedOutside &&= outside(event);
+    },
+    listen,
+  );
+  document.addEventListener('pointercancel', () => (pressedOutside = false), listen);
+  // iOS may move a tap's click to a nearby element, so close when the finger lifts instead.
+  // Canceling the touch drops that click, or it would activate the link underneath.
+  document.addEventListener(
+    'touchend',
+    (event) => {
+      const [touch] = event.changedTouches;
+      if (!pressedOutside || !dialog.open || !touch || !outside(touch)) return;
       pressedOutside = false;
-    });
-  }
+      if (!event.cancelable) return;
+      event.preventDefault();
+      dialog.close();
+    },
+    { capture: true, passive: false },
+  );
+  // With a mouse, wait for the click for the same reason.
+  dialog.addEventListener('click', (event) => {
+    if (pressedOutside && event.target === dialog) dialog.close();
+    pressedOutside = false;
+  });
 }

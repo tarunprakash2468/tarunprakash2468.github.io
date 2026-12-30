@@ -193,6 +193,11 @@ time,
   white-space: nowrap;
 }
 
+/* None of the site's fonts have ↗. Georgia lacks it too, so iOS showed its emoji in serif text. */
+.arrow {
+  font-family: var(--sans);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
