@@ -33,4 +33,4 @@ The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on fi
 
 ## Deploys
 
-`.github/workflows/deploy.yml` builds pull requests and deploys pushes to `main`. In the repository settings, Pages must use **GitHub Actions** as its source and `tarunprakash.me` as its custom domain. DNS is at Cloudflare, with the proxy off (DNS only) so GitHub can renew the certificate.
+`.github/workflows/deploy.yml` builds pull requests and deploys pushes to `main`. In the repository settings, Pages must use **GitHub Actions** as its source and `tarunprakash.me` as its custom domain. DNS is at Cloudflare, with the proxy on and the SSL/TLS encryption mode set to **Full**. Cloudflare also hides email addresses in the page code, so email links need JavaScript.
