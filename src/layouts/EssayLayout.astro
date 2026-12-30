@@ -13,6 +13,7 @@ interface Props {
 
 const { essay, older, newer } = Astro.props;
 const { title, subtitle, date, updatedDate, alsoOn } = essay.data;
+const description = essay.data.description ?? subtitle;
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const shareX = `https://x.com/intent/post?${new URLSearchParams({ text: title, url })}`;
@@ -22,7 +23,7 @@ const author = { '@type': 'Person', name: site.name, url: `${site.url}/` };
 const jsonLd = {
   '@type': 'Article',
   headline: title,
-  description: subtitle,
+  description,
   datePublished: isoDate(date),
   dateModified: isoDate(updatedDate ?? date),
   author,
@@ -34,7 +35,7 @@ const jsonLd = {
 
 <BaseLayout
   title={title}
-  description={subtitle}
+  description={description}
   type="article"
   published={date}
   modified={updatedDate}

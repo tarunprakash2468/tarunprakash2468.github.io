@@ -7,6 +7,8 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(),
+    /** For search results and link previews. Not shown on the page. Falls back to the subtitle. */
+    description: z.string().optional(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),

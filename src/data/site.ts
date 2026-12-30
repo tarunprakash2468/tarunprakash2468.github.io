@@ -5,6 +5,8 @@ export const site = {
   employer: { name: 'Nominal', url: 'https://nominal.io/' },
   email: 'hello@tarunprakash.me',
   linkedin: 'https://www.linkedin.com/in/tarunprakash2468',
+  /** Other profiles that are Tarun's, for search engines only. LinkedIn is the only one linked on the site. */
+  otherProfiles: ['https://github.com/tarunprakash2468', 'https://tarunprakash2468.substack.com'],
   ga4Id: 'G-TLERQZ6MN6',
   /** Home page description for search engines and link previews. Leaves out the job title on purpose. */
   description: 'I work on getting new technology into the field faster, across aerospace, defense, and national security.',
