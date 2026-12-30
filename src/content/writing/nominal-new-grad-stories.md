@@ -1,6 +1,7 @@
 ---
 title: 'From Building Hardware to Delivering Hardware Intelligence'
 subtitle: 'Why I joined Nominal'
+description: 'From a student rocket at Purdue to SpaceX, Tesla, and the U.S. Space Force, testing kept slowing hardware down. Here is why I joined Nominal to help fix that.'
 date: 2026-01-29
 tags: [Startups, Hardware testing]
 alsoOn:

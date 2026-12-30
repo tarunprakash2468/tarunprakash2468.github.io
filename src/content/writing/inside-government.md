@@ -1,6 +1,7 @@
 ---
 title: 'Lessons From a Year Inside the U.S. Government'
 subtitle: 'What national security space launches and startup innovation taught me about mission, speed, and impact'
+description: 'What a year at Space Systems Command and SpaceWERX taught me about why government moves carefully, and why promising startup technology stalls before it is used.'
 date: 2025-09-11
 tags: [National security, Space, Startups]
 alsoOn:

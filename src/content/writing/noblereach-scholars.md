@@ -1,6 +1,7 @@
 ---
 title: 'The Bridge Between Tech and Government'
 subtitle: 'My time as a NobleReach Scholar'
+description: 'What I learned in a year as a NobleReach Scholar, working on Falcon 9 and Falcon Heavy launches and helping startups bring new technology to the U.S. Space Force.'
 date: 2025-07-25
 tags: [Public service, Space, National security]
 alsoOn:

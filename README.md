@@ -17,7 +17,7 @@ npm run preview   # serve dist/ locally
 
 | To change | Edit |
 | --- | --- |
-| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap; local dev shows it with `[DRAFT]` in front of the title. `alsoOn` lists other places it ran, linked under the title. |
+| Essays | `src/content/writing/*.md`. `draft: true` keeps one out of the built site and sitemap; local dev shows it with `[DRAFT]` in front of the title. `description` is the text for search results and link previews; without it, the subtitle is used. `alsoOn` lists other places it ran, linked under the title. |
 | Press, video, recognition | `src/content/media/media.yaml`. |
 | Roles and education | `src/data/experience.yaml`. Feeds the home page, `/experience/`, and the terminal. |
 | Name, links, bio, analytics ID | `src/data/site.ts`. The home page's About text is in `src/pages/index.astro`; keep the two in step. |

@@ -18,7 +18,7 @@ const jsonLd = {
   url: `${site.url}/`,
   worksFor: { '@type': 'Organization', name: site.employer.name, url: site.employer.url },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Purdue University' },
-  sameAs: [site.linkedin],
+  sameAs: [site.linkedin, ...site.otherProfiles],
 };
 ---
 
