@@ -1,6 +1,6 @@
 # tarunprakash2468.github.io
 
-Source for [tarunprakash2468.github.io](https://tarunprakash2468.github.io/), built with [Astro](https://astro.build/) and deployed to GitHub Pages.
+Source for [tarunprakash.me](https://tarunprakash.me/), built with [Astro](https://astro.build/) and deployed to GitHub Pages.
 
 ## Run it
 
@@ -33,4 +33,4 @@ The footer link, `` ` ``, or `⌘K` opens a small terminal. Its code loads on fi
 
 ## Deploys
 
-`.github/workflows/deploy.yml` builds pull requests and deploys pushes to `main`. In the repository settings, Pages must use **GitHub Actions** as its source.
+`.github/workflows/deploy.yml` builds pull requests and deploys pushes to `main`. In the repository settings, Pages must use **GitHub Actions** as its source and `tarunprakash.me` as its custom domain. DNS is at Cloudflare, with the proxy off (DNS only) so GitHub can renew the certificate.
